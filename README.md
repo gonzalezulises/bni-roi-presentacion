@@ -2,7 +2,7 @@
 
 Herramienta interactiva de presentacion para miembros de BNI (Business Network International) que calcula y visualiza el Retorno de Inversion usando el **Modelo ROI Relacional Compuesto**.
 
-[**Ver Demo en Vivo**](https://bni-roi-presentacion.vercel.app)
+[**Ver Demo en Vivo**]([https://bni-roi-simulator.vercel.app/])
 
 ---
 
