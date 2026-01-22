@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Semanal - BNI Capítulo Lovebrand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Custom styles */
+        .tab-btn { transition: all 0.3s ease; }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.4);
+        }
+        .step-indicator { transition: all 0.3s ease; }
+        .step-indicator.active {
+            background-color: #c41e3a;
+            color: white;
+            transform: scale(1.1);
+        }
+        .step-indicator.completed {
+            background-color: #10b981;
+            color: white;
+        }
+        .input-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: #e5e7eb;
+            outline: none;
+        }
+        .input-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #c41e3a;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        .gradient-bni {
+            background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+        }
+        .formula-box {
+            font-family: 'Courier New', monospace;
+            background: #f8fafc;
+            border-left: 4px solid #c41e3a;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        .progress-ring { transition: stroke-dashoffset 0.5s ease; }
+
+        /* Flip Card Styles */
+        .flip-card {
+            perspective: 1000px;
+            height: 280px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-front {
+            background: white;
+        }
+        .flip-card-back {
+            background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        .flip-trigger {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .flip-trigger:hover {
+            background-color: #c41e3a;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bni text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                    <span class="text-red-700 font-bold text-xl">BNI</span>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold">Presentación Semanal por Ulises González</h1>
+                    <p class="text-red-200 text-sm">Business Network International - Capítulo Lovebrand</p>
+                </div>
+            </div>
+            <div class="text-right text-sm">
+                <p class="text-red-200">Datos guardados automáticamente</p>
+                <p id="lastSaved" class="text-white font-medium">-</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex gap-2 py-3 overflow-x-auto">
+                <button onclick="showTab('rizoma')" class="tab-btn active px-6 py-3 rounded-lg font-medium whitespace-nowrap" data-tab="rizoma">
+                    🌿 Rizoma
+                </button>
+                <button onclick="showTab('slide')" class="tab-btn px-6 py-3 rounded-lg font-medium bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-tab="slide">
+                    🖼️ Slide
+                </button>
+                <button onclick="showTab('ejemplo')" class="tab-btn px-6 py-3 rounded-lg font-medium bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-tab="ejemplo">
+                    💡 Ejemplo
+                </button>
+                <button onclick="showTab('presentacion')" class="tab-btn px-6 py-3 rounded-lg font-medium bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-tab="presentacion">
+                    🎯 Presentación
+                </button>
+                <button onclick="showTab('calculadora')" class="tab-btn px-6 py-3 rounded-lg font-medium bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-tab="calculadora">
+                    🧮 Calculadora
+                </button>
+                <button onclick="showTab('graficos')" class="tab-btn px-6 py-3 rounded-lg font-medium bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-tab="graficos">
+                    📊 Gráficos
+                </button>
+                <button onclick="showTab('conclusiones')" class="tab-btn px-6 py-3 rounded-lg font-medium bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-tab="conclusiones">
+                    🎓 Conclusiones
+                </button>
+                <button onclick="showTab('modelo')" class="tab-btn px-6 py-3 rounded-lg font-medium bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-tab="modelo">
+                    📐 Modelo
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- TAB: Rizoma -->
+        <section id="tab-rizoma" class="tab-content fade-in">
+            <div class="max-w-6xl mx-auto px-2 sm:px-0">
+                <!-- Hero Rizoma -->
+                <div class="bg-gradient-to-br from-gray-50 to-white rounded-2xl shadow-xl p-4 sm:p-8 md:p-12 overflow-hidden">
+                    <div class="flex flex-col lg:flex-row items-center gap-6 lg:gap-12">
+
+                        <!-- Columna izquierda: Texto -->
+                        <div class="flex-1 text-center lg:text-left">
+                            <span class="inline-block bg-green-100 text-green-800 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium mb-3 sm:mb-4">
+                                Rediseño de sistemas organizacionales
+                            </span>
+
+                            <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 leading-tight">
+                                Las personas<br>
+                                <span class="text-green-600 underline decoration-green-500 decoration-2 sm:decoration-4 underline-offset-2 sm:underline-offset-4" id="rizoma-rotating-word">evolucionan.</span><br>
+                                Los procesos<br>
+                                <span class="text-green-600">transforman.</span>
+                            </h1>
+
+                            <p class="text-base sm:text-xl text-gray-600 mb-6 sm:mb-8 max-w-xl mx-auto lg:mx-0">
+                                Rediseñamos sistemas de decisión para convertir conocimiento en resultados.
+                                <span class="text-green-600 font-medium">No operamos bajo intuiciones, sino con datos y métricas reales.</span>
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+                                <a href="https://rizo.ma/agendar" target="_blank" class="inline-block bg-green-600 text-white px-6 py-3 sm:px-8 sm:py-4 rounded-xl font-bold hover:bg-green-700 transition shadow-lg text-sm sm:text-base">
+                                    Agendar diagnóstico gratuito
+                                </a>
+                                <a href="https://rizo.ma#servicios" target="_blank" class="inline-block border-2 border-green-600 text-green-600 px-6 py-3 sm:px-8 sm:py-4 rounded-xl font-bold hover:bg-green-50 transition text-sm sm:text-base">
+                                    ¿Cómo lo hacemos?
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Columna derecha: Animación del Sistema -->
+                        <div class="flex-1 flex items-center justify-center w-full mt-6 lg:mt-0">
+                            <div class="relative w-full max-w-lg" style="min-height: 250px;">
+                                <svg id="systemAnimationSvg" viewBox="0 0 500 300" class="w-full h-auto">
+                                    <defs>
+                                        <radialGradient id="learningGlow" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#22c55e" stop-opacity="1"/>
+                                            <stop offset="70%" stop-color="#16a34a" stop-opacity="0.6"/>
+                                            <stop offset="100%" stop-color="#15803d" stop-opacity="0"/>
+                                        </radialGradient>
+                                        <radialGradient id="resultGlow" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#14532d" stop-opacity="1"/>
+                                            <stop offset="50%" stop-color="#166534" stop-opacity="0.8"/>
+                                            <stop offset="100%" stop-color="#15803d" stop-opacity="0"/>
+                                        </radialGradient>
+                                        <radialGradient id="blockedGlow" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#ef4444" stop-opacity="1"/>
+                                            <stop offset="70%" stop-color="#dc2626" stop-opacity="0.6"/>
+                                            <stop offset="100%" stop-color="#b91c1c" stop-opacity="0"/>
+                                        </radialGradient>
+                                        <filter id="blurFilter" x="-50%" y="-50%" width="200%" height="200%">
+                                            <feGaussianBlur in="SourceGraphic" stdDeviation="2"/>
+                                        </filter>
+                                        <linearGradient id="activeNodeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#22c55e"/>
+                                            <stop offset="100%" stop-color="#16a34a"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- Labels -->
+                                    <text x="60" y="25" font-size="10" fill="#6b7280" font-weight="500" text-anchor="middle">APRENDIZAJE</text>
+                                    <text x="60" y="38" font-size="8" fill="#9ca3af" text-anchor="middle">Individual</text>
+                                    <text x="440" y="25" font-size="10" fill="#166534" font-weight="600" text-anchor="middle">RESULTADOS</text>
+                                    <text x="440" y="38" font-size="8" fill="#22c55e" text-anchor="middle">Organizacionales</text>
+
+                                    <!-- Org structure boundary -->
+                                    <rect x="170" y="50" width="160" height="170" rx="8" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 2" opacity="0.7"/>
+                                    <text x="250" y="235" font-size="9" fill="#9ca3af" text-anchor="middle">ESTRUCTURA ORGANIZACIONAL</text>
+
+                                    <!-- Org Chart Lines -->
+                                    <g id="orgLines">
+                                        <line x1="250" y1="85" x2="250" y2="105" stroke="#e5e7eb" stroke-width="1.5"/>
+                                        <line x1="210" y1="105" x2="290" y2="105" stroke="#e5e7eb" stroke-width="1.5"/>
+                                        <line x1="210" y1="105" x2="210" y2="120" stroke="#e5e7eb" stroke-width="1.5"/>
+                                        <line x1="290" y1="105" x2="290" y2="120" stroke="#e5e7eb" stroke-width="1.5"/>
+                                        <line x1="210" y1="145" x2="210" y2="160" stroke="#e5e7eb" stroke-width="1"/>
+                                        <line x1="185" y1="160" x2="235" y2="160" stroke="#e5e7eb" stroke-width="1"/>
+                                        <line x1="185" y1="160" x2="185" y2="175" stroke="#e5e7eb" stroke-width="1"/>
+                                        <line x1="235" y1="160" x2="235" y2="175" stroke="#e5e7eb" stroke-width="1"/>
+                                        <line x1="290" y1="145" x2="290" y2="160" stroke="#e5e7eb" stroke-width="1"/>
+                                        <line x1="265" y1="160" x2="315" y2="160" stroke="#e5e7eb" stroke-width="1"/>
+                                        <line x1="265" y1="160" x2="265" y2="175" stroke="#e5e7eb" stroke-width="1"/>
+                                        <line x1="315" y1="160" x2="315" y2="175" stroke="#e5e7eb" stroke-width="1"/>
+                                    </g>
+
+                                    <!-- Org Chart Nodes -->
+                                    <g id="orgNodes">
+                                        <rect id="node-ceo" x="232" y="60" width="36" height="22" rx="4" fill="#fff" stroke="#e5e7eb" stroke-width="1.5"/>
+                                        <rect id="node-vp1" x="192" y="120" width="32" height="18" rx="3" fill="#fff" stroke="#e5e7eb" stroke-width="1.5"/>
+                                        <rect id="node-vp2" x="272" y="120" width="32" height="18" rx="3" fill="#fff" stroke="#e5e7eb" stroke-width="1.5"/>
+                                        <rect id="node-mgr1" x="170" y="175" width="28" height="16" rx="3" fill="#fff" stroke="#e5e7eb" stroke-width="1"/>
+                                        <rect id="node-mgr2" x="220" y="175" width="28" height="16" rx="3" fill="#fff" stroke="#e5e7eb" stroke-width="1"/>
+                                        <rect id="node-mgr3" x="250" y="175" width="28" height="16" rx="3" fill="#fff" stroke="#e5e7eb" stroke-width="1"/>
+                                        <rect id="node-mgr4" x="300" y="175" width="28" height="16" rx="3" fill="#fff" stroke="#e5e7eb" stroke-width="1"/>
+                                    </g>
+
+                                    <!-- Particles container -->
+                                    <g id="particlesContainer"></g>
+
+                                    <!-- Flow arrows -->
+                                    <path d="M 25 130 L 45 130 L 42 126 M 45 130 L 42 134" stroke="#9ca3af" stroke-width="1.5" fill="none" opacity="0.4"/>
+                                    <path d="M 455 130 L 475 130 L 472 126 M 475 130 L 472 134" stroke="#166534" stroke-width="1.5" fill="none" opacity="0.4"/>
+
+                                    <!-- Permeability bar -->
+                                    <text x="20" y="265" font-size="8" fill="#9ca3af">Permeabilidad del sistema</text>
+                                    <text id="permeabilityText" x="135" y="265" font-size="9" fill="#22c55e" font-weight="600">65%</text>
+                                    <rect x="20" y="272" width="120" height="6" rx="3" fill="#e5e7eb"/>
+                                    <rect id="permeabilityBar" x="20" y="272" width="78" height="6" rx="3" fill="#22c55e"/>
+
+                                    <!-- Conversion rate -->
+                                    <text x="360" y="265" font-size="8" fill="#6b7280">Tasa de conversión</text>
+                                    <text id="conversionText" x="360" y="280" font-size="10" fill="#166534" font-weight="600">0% efectiva</text>
+                                </svg>
+
+                                <!-- Slider control -->
+                                <div class="absolute -bottom-2 sm:bottom-0 left-1/2 transform -translate-x-1/2 flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-1.5 sm:py-2 bg-white/95 rounded-full shadow-md text-[10px] sm:text-xs text-gray-500">
+                                    <span class="font-medium hidden sm:inline">Burocrático</span>
+                                    <span class="font-medium sm:hidden">Buro.</span>
+                                    <input type="range" id="permeabilitySlider" min="20" max="95" value="65" class="w-16 sm:w-24" style="accent-color: #22c55e;">
+                                    <span class="text-green-700 font-semibold">Ágil</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-200">
+                        <div class="text-center">
+                            <div class="text-xl sm:text-3xl font-bold text-green-600">~40%</div>
+                            <div class="text-xs sm:text-sm font-medium text-gray-800">Time-to-Value</div>
+                            <div class="text-[10px] sm:text-xs text-gray-500 hidden sm:block">Reducción en tiempo de lanzamiento</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-xl sm:text-3xl font-bold text-green-600">1.8x</div>
+                            <div class="text-xs sm:text-sm font-medium text-gray-800">Ejecución</div>
+                            <div class="text-[10px] sm:text-xs text-gray-500 hidden sm:block">Iniciativas completadas por trimestre</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-xl sm:text-3xl font-bold text-green-600">-30%</div>
+                            <div class="text-xs sm:text-sm font-medium text-gray-800">Coordinación</div>
+                            <div class="text-[10px] sm:text-xs text-gray-500 hidden sm:block">Menos tiempo en reuniones</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: Slide (Imagen) -->
+        <section id="tab-slide" class="tab-content hidden fade-in">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-4 md:p-8">
+                    <img src="images/ejemplo-referencias.png" alt="Ejemplo: ¿Cuántas referencias debes recibir?" class="w-full h-auto rounded-lg">
+                </div>
+                <div class="text-center mt-6">
+                    <button onclick="showTab('ejemplo')" class="gradient-bni text-white px-8 py-4 rounded-xl text-lg font-bold hover:opacity-90 transition shadow-lg">
+                        Ver versión interactiva →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: Ejemplo -->
+        <section id="tab-ejemplo" class="tab-content hidden fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">¿Cuántas referencias debes recibir?</h2>
+                    <p class="text-xl text-gray-600">Calcula tu meta de referencias mensuales con este ejemplo interactivo</p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+                    <!-- Paso 1: Inputs -->
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Objetivo a facturar (mensual)
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold">$</span>
+                                    <input type="number" id="exObjetivo" value="30000" min="1000" step="1000"
+                                        onchange="calcularEjemplo()"
+                                        class="w-full pl-10 pr-4 py-4 text-2xl font-bold border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Promedio de venta
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold">$</span>
+                                    <input type="number" id="exPromedio" value="8000" min="100" step="100"
+                                        onchange="calcularEjemplo()"
+                                        class="w-full pl-10 pr-4 py-4 text-2xl font-bold border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Porcentaje de cierre: <span id="exCierreDisplay" class="font-bold text-red-700">80%</span>
+                                </label>
+                                <input type="range" id="exCierre" min="10" max="100" value="80" step="5"
+                                    onchange="calcularEjemplo()"
+                                    class="input-slider w-full">
+                                <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                    <span>10%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fórmula Visual -->
+                        <div class="bg-gray-50 rounded-xl p-6 flex flex-col justify-center">
+                            <h3 class="text-lg font-bold text-gray-700 mb-6 text-center">Fórmula:</h3>
+
+                            <!-- Paso 1 de la fórmula -->
+                            <div class="flex items-center justify-center gap-4 mb-6">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-red-700" id="exFormulaObjetivo">30,000</div>
+                                    <div class="w-24 h-0.5 bg-red-700 my-1"></div>
+                                    <div class="text-2xl font-bold text-gray-700" id="exFormulaPromedio">8,000</div>
+                                </div>
+                                <div class="text-2xl text-gray-500">=</div>
+                                <div class="text-3xl font-bold text-gray-800" id="exResultado1">3.75</div>
+                            </div>
+
+                            <div class="text-center text-gray-600 mb-6 text-sm">
+                                <span class="inline-flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                                    </svg>
+                                    Si cerraras el 100% de las referencias
+                                </span>
+                            </div>
+
+                            <!-- Paso 2 de la fórmula -->
+                            <div class="flex items-center justify-center gap-4">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-700" id="exFormulaRefs">3.75</div>
+                                    <div class="w-16 h-0.5 bg-red-700 my-1"></div>
+                                    <div class="text-2xl font-bold text-gray-500" id="exFormulaCierre">.80</div>
+                                </div>
+                                <div class="text-2xl text-gray-500">=</div>
+                                <div class="text-3xl font-bold text-red-700" id="exResultado2">4.69</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resultado Final -->
+                    <div class="border-t-2 border-gray-100 pt-8">
+                        <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl p-6 mb-4">
+                            <p class="text-gray-700 text-lg mb-2">
+                                Necesitas recibir <strong id="exRefExactas" class="text-red-700 text-2xl">4.69</strong> referencias al mes
+                            </p>
+                        </div>
+                        <div class="bg-yellow-100 rounded-xl p-6 border-2 border-yellow-300">
+                            <p class="text-gray-800 text-xl font-bold flex items-center gap-3">
+                                <span class="text-3xl">👉</span>
+                                Redondeamos: necesitas recibir
+                                <span id="exRefRedondeadas" class="text-3xl text-red-700 bg-white px-4 py-1 rounded-lg shadow">5</span>
+                                referencias al mes
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="text-center">
+                    <button onclick="showTab('calculadora')" class="gradient-bni text-white px-8 py-4 rounded-xl text-xl font-bold hover:opacity-90 transition shadow-lg">
+                        Calcular mi ROI completo →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: Presentación -->
+        <section id="tab-presentacion" class="tab-content hidden fade-in">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-12">
+                    <h2 class="text-5xl font-bold text-gray-800 mb-6">¿Cuánto vale tu red de contactos?</h2>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Descubre el retorno real de tu inversión en BNI con nuestro simulador basado en el
+                        <strong>Modelo ROI Relacional Compuesto (Metcalfe & Reed) adaptado por Rizo.ma</strong>
+                    </p>
+                    <button onclick="showTab('calculadora')" class="gradient-bni text-white px-8 py-4 rounded-xl text-xl font-bold hover:opacity-90 transition shadow-lg">
+                        Comenzar Simulación →
+                    </button>
+                </div>
+
+                <!-- Value Propositions - Flip Cards -->
+                <div class="grid md:grid-cols-3 gap-6 mt-12">
+                    <!-- Card 1: Valor Realizado -->
+                    <div class="flip-card shadow-lg rounded-2xl" id="flipCard1">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front p-8 flex flex-col items-center justify-center">
+                                <div class="w-16 h-16 gradient-bni rounded-full flex items-center justify-center mb-4">
+                                    <span class="text-3xl">💰</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 text-center">Valor Realizado</h3>
+                                <div onclick="toggleFlip('flipCard1')" class="flip-trigger absolute bottom-0 left-0 right-0 py-2 text-center text-sm font-medium text-gray-500 border-t border-gray-200 rounded-b-2xl">
+                                    ver definición →
+                                </div>
+                            </div>
+                            <div class="flip-card-back p-8 flex flex-col items-center justify-center">
+                                <h3 class="text-xl font-bold mb-4">Valor Realizado</h3>
+                                <p class="text-center text-white/90">Mide los ingresos reales generados por referencias que se convirtieron en ventas cerradas.</p>
+                                <div onclick="toggleFlip('flipCard1')" class="flip-trigger absolute bottom-0 left-0 right-0 py-2 text-center text-sm font-medium text-white/70 border-t border-white/20 rounded-b-2xl">
+                                    ← volver
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Valor Pipeline -->
+                    <div class="flip-card shadow-lg rounded-2xl" id="flipCard2">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front p-8 flex flex-col items-center justify-center">
+                                <div class="w-16 h-16 gradient-bni rounded-full flex items-center justify-center mb-4">
+                                    <span class="text-3xl">📈</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 text-center">Valor Pipeline</h3>
+                                <div onclick="toggleFlip('flipCard2')" class="flip-trigger absolute bottom-0 left-0 right-0 py-2 text-center text-sm font-medium text-gray-500 border-t border-gray-200 rounded-b-2xl">
+                                    ver definición →
+                                </div>
+                            </div>
+                            <div class="flip-card-back p-8 flex flex-col items-center justify-center">
+                                <h3 class="text-xl font-bold mb-4">Valor Pipeline</h3>
+                                <p class="text-center text-white/90">Calcula el potencial de las referencias abiertas considerando probabilidad y tiempo.</p>
+                                <div onclick="toggleFlip('flipCard2')" class="flip-trigger absolute bottom-0 left-0 right-0 py-2 text-center text-sm font-medium text-white/70 border-t border-white/20 rounded-b-2xl">
+                                    ← volver
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Valor de Red -->
+                    <div class="flip-card shadow-lg rounded-2xl" id="flipCard3">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front p-8 flex flex-col items-center justify-center">
+                                <div class="w-16 h-16 gradient-bni rounded-full flex items-center justify-center mb-4">
+                                    <span class="text-3xl">🌐</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 text-center">Valor de Red</h3>
+                                <div onclick="toggleFlip('flipCard3')" class="flip-trigger absolute bottom-0 left-0 right-0 py-2 text-center text-sm font-medium text-gray-500 border-t border-gray-200 rounded-b-2xl">
+                                    ver definición →
+                                </div>
+                            </div>
+                            <div class="flip-card-back p-8 flex flex-col items-center justify-center">
+                                <h3 class="text-xl font-bold mb-4">Valor de Red</h3>
+                                <p class="text-center text-white/90">Cuantifica el valor intangible de pertenecer a una red profesional activa.</p>
+                                <div onclick="toggleFlip('flipCard3')" class="flip-trigger absolute bottom-0 left-0 right-0 py-2 text-center text-sm font-medium text-white/70 border-t border-white/20 rounded-b-2xl">
+                                    ← volver
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 mt-12">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">¿Por qué medir el ROI en BNI?</h3>
+                    <div class="grid md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <p class="text-4xl font-bold text-red-700">$19.4B</p>
+                            <p class="text-gray-600">Negocios generados globalmente</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-4xl font-bold text-red-700">12.7M</p>
+                            <p class="text-gray-600">Referencias pasadas en 2023</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-4xl font-bold text-red-700">76</p>
+                            <p class="text-gray-600">Países con presencia BNI</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-4xl font-bold text-red-700">+300K</p>
+                            <p class="text-gray-600">Miembros activos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: Índice -->
+        <section id="tab-indice" class="tab-content hidden fade-in">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Contenido del Simulador</h2>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Sección 0 -->
+                    <div onclick="showTab('ejemplo')" class="bg-white p-6 rounded-xl shadow-lg card-hover transition cursor-pointer border-l-4 border-yellow-500">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold">💡</span>
+                            <h3 class="text-xl font-bold text-gray-800">Ejemplo Rápido</h3>
+                        </div>
+                        <p class="text-gray-600 ml-14">¿Cuántas referencias necesitas recibir al mes? Calcula tu meta.</p>
+                    </div>
+
+                    <!-- Sección 1 -->
+                    <div onclick="showTab('calculadora'); setStep(1);" class="bg-white p-6 rounded-xl shadow-lg card-hover transition cursor-pointer border-l-4 border-red-700">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="w-10 h-10 gradient-bni rounded-full flex items-center justify-center text-white font-bold">1</span>
+                            <h3 class="text-xl font-bold text-gray-800">Membresía y Negocio</h3>
+                        </div>
+                        <p class="text-gray-600 ml-14">Configura membresía, costos y datos de tu negocio.</p>
+                    </div>
+
+                    <!-- Sección 2 -->
+                    <div onclick="showTab('calculadora'); setStep(2);" class="bg-white p-6 rounded-xl shadow-lg card-hover transition cursor-pointer border-l-4 border-red-700">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="w-10 h-10 gradient-bni rounded-full flex items-center justify-center text-white font-bold">2</span>
+                            <h3 class="text-xl font-bold text-gray-800">Participación</h3>
+                        </div>
+                        <p class="text-gray-600 ml-14">Define tu nivel de asistencia, 1-a-1s y atención en reuniones.</p>
+                    </div>
+
+                    <!-- Sección 3 -->
+                    <div onclick="showTab('calculadora'); setStep(3);" class="bg-white p-6 rounded-xl shadow-lg card-hover transition cursor-pointer border-l-4 border-red-700">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="w-10 h-10 gradient-bni rounded-full flex items-center justify-center text-white font-bold">3</span>
+                            <h3 class="text-xl font-bold text-gray-800">Referencias Recibidas</h3>
+                        </div>
+                        <p class="text-gray-600 ml-14">Ingresa tus referencias por nivel de temperatura y ve el ROI.</p>
+                    </div>
+
+                    <!-- Sección 4 -->
+                    <div onclick="showTab('graficos')" class="bg-white p-6 rounded-xl shadow-lg card-hover transition cursor-pointer border-l-4 border-blue-600">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">4</span>
+                            <h3 class="text-xl font-bold text-gray-800">Análisis Gráfico</h3>
+                        </div>
+                        <p class="text-gray-600 ml-14">Visualiza la composición del ROI y proyecciones temporales.</p>
+                    </div>
+
+                    <!-- Sección 5 -->
+                    <div onclick="showTab('modelo')" class="bg-white p-6 rounded-xl shadow-lg card-hover transition cursor-pointer border-l-4 border-green-600">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">5</span>
+                            <h3 class="text-xl font-bold text-gray-800">Modelo Matemático</h3>
+                        </div>
+                        <p class="text-gray-600 ml-14">Documentación completa de las fórmulas y metodología.</p>
+                    </div>
+
+                    <!-- Sección 6 -->
+                    <div onclick="showTab('conclusiones')" class="bg-white p-6 rounded-xl shadow-lg card-hover transition cursor-pointer border-l-4 border-yellow-500">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold">6</span>
+                            <h3 class="text-xl font-bold text-gray-800">Conclusiones y PEM</h3>
+                        </div>
+                        <p class="text-gray-600 ml-14">Programa de éxito: Givers Gain, Poder del Uno, VCP y más.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button onclick="showTab('calculadora')" class="gradient-bni text-white px-8 py-4 rounded-xl text-lg font-bold hover:opacity-90 transition">
+                        Ir a la Calculadora →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: Calculadora (Wizard por etapas) -->
+        <section id="tab-calculadora" class="tab-content hidden fade-in">
+            <!-- Step Indicators -->
+            <div class="max-w-2xl mx-auto mb-8">
+                <div class="flex justify-between items-center">
+                    <div class="flex-1 flex items-center">
+                        <button onclick="setStep(1)" class="step-indicator active w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold">1</button>
+                        <div class="flex-1 h-1 bg-gray-200 mx-2"><div id="progress-1" class="h-full bg-red-700 transition-all" style="width: 0%"></div></div>
+                    </div>
+                    <div class="flex-1 flex items-center">
+                        <button onclick="setStep(2)" class="step-indicator w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold">2</button>
+                        <div class="flex-1 h-1 bg-gray-200 mx-2"><div id="progress-2" class="h-full bg-red-700 transition-all" style="width: 0%"></div></div>
+                    </div>
+                    <div class="flex items-center">
+                        <button onclick="setStep(3)" class="step-indicator w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold">3</button>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-2 text-xs text-gray-500">
+                    <span class="text-center">Membresía y Negocio</span>
+                    <span class="text-center">Participación</span>
+                    <span class="text-center">Referencias</span>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8" id="calculatorGrid">
+                <!-- Left: Steps -->
+                <div class="lg:col-span-3" id="stepsColumn">
+                    <!-- Step 1: Membresía y Negocio -->
+                    <div id="step-1" class="step-content bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span class="w-10 h-10 gradient-bni rounded-full flex items-center justify-center text-white">1</span>
+                            Datos de Membresía y Negocio
+                        </h3>
+
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <!-- Columna Membresía -->
+                            <div class="space-y-6">
+                                <h4 class="font-bold text-gray-700 border-b pb-2">Membresía BNI</h4>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Tipo de Membresía</label>
+                                    <select id="membershipType" onchange="calculate()" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                                        <option value="1year">1 Año - $1,050 USD</option>
+                                        <option value="2years">2 Años - $1,500 USD (Ahorro $600)</option>
+                                        <option value="5years">5 Años - $3,550 USD (Ahorro $1,700)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                                        Meses en BNI: <span id="monthsDisplay" class="font-bold text-red-700">6</span>
+                                    </label>
+                                    <input type="range" id="monthsInBNI" min="1" max="60" value="6" onchange="calculate()" class="input-slider w-full">
+                                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                        <span>1 mes</span>
+                                        <span>5 años</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                                        Tarifa por Hora (USD): <span id="hourlyRateDisplay" class="font-bold text-red-700">$50</span>
+                                    </label>
+                                    <input type="range" id="hourlyRate" min="10" max="500" value="50" step="10" onchange="calculate()" class="input-slider w-full">
+                                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                        <span>$10</span>
+                                        <span>$500</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Columna Negocio -->
+                            <div class="space-y-6">
+                                <h4 class="font-bold text-gray-700 border-b pb-2">Tu Negocio</h4>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                                        Valor Promedio de Venta (USD): <span id="avgSaleDisplay" class="font-bold text-red-700">$2,500</span>
+                                    </label>
+                                    <input type="range" id="avgSaleValue" min="100" max="50000" value="2500" step="100" onchange="calculate()" class="input-slider w-full">
+                                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                        <span>$100</span>
+                                        <span>$50,000</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Objetivo a facturar (mensual USD)</label>
+                                    <input type="number" id="revenueGoal" value="30000" min="1000" step="1000" onchange="calculate()" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                                        Tamaño del Capítulo: <span id="chapterSizeDisplay" class="font-bold text-red-700">35</span> miembros
+                                    </label>
+                                    <input type="range" id="chapterSize" min="10" max="80" value="35" onchange="calculate()" class="input-slider w-full">
+                                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                        <span>10</span>
+                                        <span>80</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-end">
+                            <button onclick="nextStep()" class="gradient-bni text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition">
+                                Siguiente →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Participación -->
+                    <div id="step-2" class="step-content hidden bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span class="w-10 h-10 gradient-bni rounded-full flex items-center justify-center text-white">2</span>
+                            Nivel de Participación
+                        </h3>
+
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Reuniones Asistidas (por mes): <span id="meetingsDisplay" class="font-bold text-red-700">4</span>
+                                </label>
+                                <input type="range" id="meetingsAttended" min="0" max="5" value="4" onchange="calculate()" class="input-slider w-full">
+                                <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                    <span>0</span>
+                                    <span>5 (máx)</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    1-a-1s Realizados (por mes): <span id="oneToOnesDisplay" class="font-bold text-red-700">4</span>
+                                </label>
+                                <input type="range" id="oneToOnes" min="0" max="20" value="4" onchange="calculate()" class="input-slider w-full">
+                                <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                    <span>0</span>
+                                    <span>20</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Nivel de Atención en Reuniones: <span id="attentionDisplay" class="font-bold text-red-700">80%</span>
+                                </label>
+                                <input type="range" id="attentionLevel" min="0" max="100" value="80" step="5" onchange="calculate()" class="input-slider w-full">
+                                <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                    <span>0%</span>
+                                    <span>100%</span>
+                                </div>
+                                <p id="attentionWarning" class="text-orange-600 text-sm mt-2 hidden">⚠️ Atención menor a 80% penaliza tu factor de tiempo</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Horas Semanales Dedicadas a BNI: <span id="hoursDisplay" class="font-bold text-red-700">4</span>
+                                </label>
+                                <input type="range" id="weeklyHours" min="1" max="20" value="4" onchange="calculate()" class="input-slider w-full">
+                                <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                    <span>1 hr</span>
+                                    <span>20 hrs</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-between">
+                            <button onclick="prevStep()" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-300 transition">
+                                ← Anterior
+                            </button>
+                            <button onclick="nextStep()" class="gradient-bni text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition">
+                                Siguiente →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Referencias -->
+                    <div id="step-3" class="step-content hidden bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span class="w-10 h-10 gradient-bni rounded-full flex items-center justify-center text-white">3</span>
+                            Referencias Recibidas
+                        </h3>
+
+                        <p class="text-gray-600 mb-6">Clasifica las referencias que has recibido según su "temperatura" (probabilidad de cierre):</p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 p-4 bg-red-50 rounded-lg border border-red-200">
+                                <div class="w-20">
+                                    <span class="text-2xl">🔥🔥</span>
+                                    <p class="text-xs text-red-700 font-medium">HOT (95%)</p>
+                                </div>
+                                <div class="flex-1">
+                                    <label class="block text-sm font-medium text-gray-700">Nivel 5 - Referencias muy calientes</label>
+                                    <p class="text-xs text-gray-500">Cliente listo para comprar</p>
+                                </div>
+                                <input type="number" id="refs5" value="0" min="0" max="100" onchange="calculate()" class="w-20 p-2 border border-gray-300 rounded-lg text-center font-bold">
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 bg-orange-50 rounded-lg border border-orange-200">
+                                <div class="w-20">
+                                    <span class="text-2xl">🔥</span>
+                                    <p class="text-xs text-orange-700 font-medium">WARM+ (75%)</p>
+                                </div>
+                                <div class="flex-1">
+                                    <label class="block text-sm font-medium text-gray-700">Nivel 4 - Referencias calientes</label>
+                                    <p class="text-xs text-gray-500">Interesado activo</p>
+                                </div>
+                                <input type="number" id="refs4" value="1" min="0" max="100" onchange="calculate()" class="w-20 p-2 border border-gray-300 rounded-lg text-center font-bold">
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                                <div class="w-20">
+                                    <span class="text-2xl">🌡️</span>
+                                    <p class="text-xs text-yellow-700 font-medium">WARM (55%)</p>
+                                </div>
+                                <div class="flex-1">
+                                    <label class="block text-sm font-medium text-gray-700">Nivel 3 - Referencias tibias</label>
+                                    <p class="text-xs text-gray-500">Necesita seguimiento</p>
+                                </div>
+                                <input type="number" id="refs3" value="2" min="0" max="100" onchange="calculate()" class="w-20 p-2 border border-gray-300 rounded-lg text-center font-bold">
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                <div class="w-20">
+                                    <span class="text-2xl">❄️</span>
+                                    <p class="text-xs text-blue-700 font-medium">COOL (35%)</p>
+                                </div>
+                                <div class="flex-1">
+                                    <label class="block text-sm font-medium text-gray-700">Nivel 2 - Referencias frías</label>
+                                    <p class="text-xs text-gray-500">Contacto inicial</p>
+                                </div>
+                                <input type="number" id="refs2" value="3" min="0" max="100" onchange="calculate()" class="w-20 p-2 border border-gray-300 rounded-lg text-center font-bold">
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <div class="w-20">
+                                    <span class="text-2xl">🧊</span>
+                                    <p class="text-xs text-gray-700 font-medium">COLD (15%)</p>
+                                </div>
+                                <div class="flex-1">
+                                    <label class="block text-sm font-medium text-gray-700">Nivel 1 - Referencias muy frías</label>
+                                    <p class="text-xs text-gray-500">Solo información de contacto</p>
+                                </div>
+                                <input type="number" id="refs1" value="2" min="0" max="100" onchange="calculate()" class="w-20 p-2 border border-gray-300 rounded-lg text-center font-bold">
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-gray-100 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium text-gray-700">Total Referencias:</span>
+                                <span id="totalRefs" class="text-2xl font-bold text-red-700">8</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="font-medium text-gray-700">Cierres Esperados:</span>
+                                <span id="expectedClosings" class="text-2xl font-bold text-green-600">3.2</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-between">
+                            <button onclick="prevStep()" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-300 transition">
+                                ← Anterior
+                            </button>
+                            <button onclick="showTab('graficos')" class="gradient-bni text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition">
+                                Ver Resultados →
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Results Panel (solo visible en paso 4) -->
+                <div class="lg:col-span-1 hidden" id="resultsPanel">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 text-center">Resumen ROI</h3>
+
+                        <!-- ROI Circle -->
+                        <div class="flex justify-center mb-6">
+                            <div class="relative w-40 h-40">
+                                <svg class="w-full h-full transform -rotate-90">
+                                    <circle cx="80" cy="80" r="70" stroke="#e5e7eb" stroke-width="12" fill="none"/>
+                                    <circle id="roiCircle" cx="80" cy="80" r="70" stroke="#c41e3a" stroke-width="12" fill="none"
+                                        stroke-dasharray="439.8" stroke-dashoffset="439.8" class="progress-ring"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span id="roiPercent" class="text-4xl font-bold text-red-700">0%</span>
+                                    <span class="text-sm text-gray-500">ROI Mensual</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Value Breakdown -->
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                                <span class="text-sm text-gray-600">Valor Realizado (V<sub>r</sub>)</span>
+                                <span><span id="vrValue" class="font-bold text-green-700">$0</span><span class="text-xs text-gray-400">/mes</span></span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                                <span class="text-sm text-gray-600">Valor Pipeline (V<sub>p</sub>)</span>
+                                <span><span id="vpValue" class="font-bold text-blue-700">$0</span><span class="text-xs text-gray-400">/mes</span></span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                                <span class="text-sm text-gray-600">Valor de Red (V<sub>n</sub>)</span>
+                                <span><span id="vnValue" class="font-bold text-purple-700">$0</span><span class="text-xs text-gray-400">/mes</span></span>
+                            </div>
+                            <hr class="my-3">
+                            <div class="flex justify-between items-center p-3 bg-gray-100 rounded-lg">
+                                <span class="text-sm text-gray-600">Costo Total</span>
+                                <span><span id="totalCost" class="font-bold text-gray-700">$0</span><span class="text-xs text-gray-400">/mes</span></span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-red-50 rounded-lg">
+                                <span class="text-sm font-medium text-gray-700">Beneficio Neto</span>
+                                <span><span id="netBenefit" class="font-bold text-red-700">$0</span><span class="text-xs text-gray-400">/mes</span></span>
+                            </div>
+                        </div>
+
+                        <!-- Gap Analysis -->
+                        <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                            <h4 class="font-medium text-gray-700 mb-2">Análisis de Meta</h4>
+                            <div class="w-full bg-gray-200 rounded-full h-4 mb-2">
+                                <div id="goalProgress" class="bg-green-500 h-4 rounded-full transition-all" style="width: 0%"></div>
+                            </div>
+                            <p id="gapMessage" class="text-sm text-gray-600"></p>
+                        </div>
+
+                        <!-- Monte Carlo Confidence Intervals -->
+                        <div class="mt-4 p-4 bg-indigo-50 rounded-lg">
+                            <h4 class="font-medium text-indigo-800 mb-3 flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                                Simulación Monte Carlo
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Conservador (P5):</span>
+                                    <span id="roiP5" class="font-medium text-orange-600">0%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Esperado (P50):</span>
+                                    <span id="roiP50" class="font-medium text-indigo-700">0%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Optimista (P95):</span>
+                                    <span id="roiP95" class="font-medium text-green-600">0%</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">Basado en 5,000 simulaciones</p>
+                        </div>
+
+                        <!-- Experience & Maturity -->
+                        <div class="mt-4 p-4 bg-amber-50 rounded-lg">
+                            <h4 class="font-medium text-amber-800 mb-2">Experiencia del Miembro</h4>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span id="experienceCategory" class="px-2 py-1 bg-amber-200 text-amber-800 rounded text-xs font-medium">Novato</span>
+                                <span id="experienceEfficiency" class="text-sm font-medium text-amber-700">50%</span>
+                                <span class="text-xs text-gray-500">eficiencia</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Valor venta:</span>
+                                    <span id="experienceValueFactor" class="font-medium">×1.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Capacidad:</span>
+                                    <span id="experienceCapacity" class="font-medium">×1.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Other Factors -->
+                        <div class="mt-4 p-4 bg-gray-50 rounded-lg">
+                            <h4 class="font-medium text-gray-700 mb-3">Otros Factores</h4>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Estacionalidad:</span>
+                                    <span id="seasonalityFactor" class="font-medium">×1.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Congestión:</span>
+                                    <span id="congestionFactor" class="font-medium">×1.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Cap. usada:</span>
+                                    <span id="capacityFactor" class="font-medium">100%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Madurez:</span>
+                                    <span id="maturityFactor" class="font-medium">0%</span>
+                                </div>
+                            </div>
+                            <p id="capacityWarning" class="text-xs text-red-600 mt-2 hidden">⚠️ Capacidad limitada</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: Gráficos -->
+        <section id="tab-graficos" class="tab-content hidden fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Análisis Gráfico del ROI</h2>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Chart 1: Composición del Valor -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Composición del Valor Total</h3>
+                    <canvas id="valueCompositionChart"></canvas>
+                </div>
+
+                <!-- Chart 2: Costos vs Beneficios -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Costos vs Beneficios</h3>
+                    <canvas id="costBenefitChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="grid md:grid-cols-3 gap-6 mt-8">
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                    <p class="text-gray-600 text-sm mb-2">ROI Actual</p>
+                    <p id="summaryRoi" class="text-3xl font-bold text-red-700">0%</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                    <p class="text-gray-600 text-sm mb-2">Valor Total Generado</p>
+                    <p id="summaryTotal" class="text-3xl font-bold text-green-600">$0</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                    <p class="text-gray-600 text-sm mb-2">Costo por Referencia</p>
+                    <p id="summaryCostPerRef" class="text-3xl font-bold text-blue-600">$0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: Modelo Matemático -->
+        <section id="tab-modelo" class="tab-content hidden fade-in">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Modelo ROI Relacional Compuesto</h2>
+
+                <!-- Fórmula Principal -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Fórmula Principal</h3>
+                    <div class="formula-box p-6 rounded-lg text-lg">
+                        <code>ROI = (V<sub>r</sub> + V<sub>p</sub> + V<sub>n</sub> - C) / C × 100%</code>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 mt-6">
+                        <div class="p-4 bg-green-50 rounded-lg">
+                            <strong class="text-green-700">V<sub>r</sub></strong> = Valor Realizado
+                            <p class="text-sm text-gray-600 mt-1">Ingresos de referencias cerradas</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <strong class="text-blue-700">V<sub>p</sub></strong> = Valor Pipeline
+                            <p class="text-sm text-gray-600 mt-1">Potencial de referencias abiertas</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <strong class="text-purple-700">V<sub>n</sub></strong> = Valor de Red
+                            <p class="text-sm text-gray-600 mt-1">Valor intangible del network</p>
+                        </div>
+                        <div class="p-4 bg-gray-100 rounded-lg">
+                            <strong class="text-gray-700">C</strong> = Costo Total
+                            <p class="text-sm text-gray-600 mt-1">Membresía + cuotas + tiempo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Valor Realizado -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">1. Valor Realizado (V<sub>r</sub>)</h3>
+                    <div class="formula-box p-4 rounded-lg mb-4">
+                        <code>V<sub>r</sub> = Cierres × Valor_Venta × Factor_Madurez</code>
+                    </div>
+                    <div class="formula-box p-4 rounded-lg mb-4">
+                        <code>Cierres = Σ(Referencias<sub>nivel</sub> × Tasa_Conversión<sub>nivel</sub>)</code>
+                    </div>
+                    <table class="w-full mt-4 text-sm">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="p-3 text-left">Nivel</th>
+                                <th class="p-3 text-left">Temperatura</th>
+                                <th class="p-3 text-left">Tasa Conversión</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b"><td class="p-3">5</td><td class="p-3">🔥🔥 Hot</td><td class="p-3">95%</td></tr>
+                            <tr class="border-b"><td class="p-3">4</td><td class="p-3">🔥 Warm+</td><td class="p-3">75%</td></tr>
+                            <tr class="border-b"><td class="p-3">3</td><td class="p-3">🌡️ Warm</td><td class="p-3">55%</td></tr>
+                            <tr class="border-b"><td class="p-3">2</td><td class="p-3">❄️ Cool</td><td class="p-3">35%</td></tr>
+                            <tr><td class="p-3">1</td><td class="p-3">🧊 Cold</td><td class="p-3">15%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Valor Pipeline -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">2. Valor Pipeline (V<sub>p</sub>)</h3>
+                    <div class="formula-box p-4 rounded-lg mb-4">
+                        <code>V<sub>p</sub> = Refs_Abiertas × Valor × 0.35 × e<sup>(-0.33 × meses)</sup></code>
+                    </div>
+                    <p class="text-gray-600 mt-4">
+                        El valor pipeline incorpora un <strong>decay exponencial</strong> que reduce el valor potencial
+                        conforme pasa el tiempo sin cerrar la referencia. El factor 0.35 representa la probabilidad
+                        base de conversión, y el exponente negativo simula la pérdida de interés del prospecto.
+                    </p>
+                </div>
+
+                <!-- Valor de Red -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">3. Valor de Red (V<sub>n</sub>)</h3>
+                    <div class="formula-box p-4 rounded-lg mb-4">
+                        <code>V<sub>n</sub> = (NetworkValue + OptionValue + 2ndDegreeValue) × ActivationFactor × VnFactor</code>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4 mt-4">
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <strong>NetworkValue</strong>
+                            <p class="text-sm mt-1">n × log(n) × Valor</p>
+                            <p class="text-xs text-gray-500">Metcalfe modificado</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <strong>OptionValue</strong>
+                            <p class="text-sm mt-1">Valor × 0.1</p>
+                            <p class="text-xs text-gray-500">Opcionalidad futura</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <strong>ActivationFactor</strong>
+                            <p class="text-sm mt-1">min(1, refs/3)</p>
+                            <p class="text-xs text-gray-500">Sin refs = sin valor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Factor de Tiempo -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">4. Factor de Tiempo</h3>
+                    <div class="formula-box p-4 rounded-lg mb-4">
+                        <code>TimeFactor = 0.5 + 0.3 × (reuniones/10) + 0.2 × (1a1s/4)</code>
+                    </div>
+                    <p class="text-gray-600 mt-4">
+                        Este factor multiplica las referencias esperadas. Refleja que mayor participación
+                        (asistencia a reuniones + 1-a-1s) genera más oportunidades de negocio.
+                    </p>
+                </div>
+
+                <!-- Costo Total -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">5. Costo Total (C)</h3>
+                    <div class="formula-box p-4 rounded-lg mb-4">
+                        <code>C = Membresía_Prorrateada + (Cuota_Mensual × Meses) + (Horas × Tarifa)</code>
+                    </div>
+                    <table class="w-full mt-4 text-sm">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="p-3 text-left">Membresía</th>
+                                <th class="p-3 text-left">Costo</th>
+                                <th class="p-3 text-left">Duración</th>
+                                <th class="p-3 text-left">Costo/Mes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b"><td class="p-3">1 Año</td><td class="p-3">$1,050</td><td class="p-3">12 meses</td><td class="p-3">$87.50</td></tr>
+                            <tr class="border-b"><td class="p-3">2 Años</td><td class="p-3">$1,500</td><td class="p-3">24 meses</td><td class="p-3">$62.50</td></tr>
+                            <tr><td class="p-3">5 Años</td><td class="p-3">$3,550</td><td class="p-3">60 meses</td><td class="p-3">$59.17</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="text-sm text-gray-500 mt-4">+ Cuota mensual: $30 USD</p>
+                </div>
+
+                <!-- Descargar Manual PEM Básico -->
+                <div class="bg-gradient-to-r from-red-700 to-red-900 text-white rounded-2xl shadow-lg p-8 mt-8">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-24 h-32 bg-white rounded-lg shadow-lg flex items-center justify-center">
+                                <div class="text-center">
+                                    <span class="text-4xl">📕</span>
+                                    <p class="text-xs text-gray-600 mt-1">PDF</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1 text-center md:text-left">
+                            <h3 class="text-2xl font-bold mb-2">Manual del Participante - PEM Básico</h3>
+                            <p class="text-red-200 mb-4">
+                                Descarga el manual oficial con toda la metodología de BNI: Givers Gain,
+                                El Poder del Uno, Curva VCP, niveles de referencias y más.
+                            </p>
+                            <a href="images/manual-pem-basico.pdf" download class="inline-flex items-center gap-2 bg-white text-red-700 px-6 py-3 rounded-lg font-bold hover:bg-red-50 transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                Descargar Manual PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: Conclusiones -->
+        <section id="tab-conclusiones" class="tab-content hidden fade-in">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">Conclusiones</h2>
+                <p class="text-center text-gray-600 mb-12 text-lg">Las personas aprenden. Los procesos transforman.</p>
+
+                <!-- Rizoma Hero -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                    <div class="flex flex-col lg:flex-row items-center gap-8">
+                        <div class="flex-shrink-0">
+                            <img src="images/logo-rizoma.png" alt="Rizoma" class="h-40 sm:h-56" style="mix-blend-mode: multiply;">
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="text-xl leading-relaxed text-gray-700 mb-4">
+                                Rediseñamos <strong class="text-gray-900">sistemas de decisión</strong> para convertir
+                                <strong class="text-gray-900">conocimiento en resultados</strong>. No operamos bajo
+                                intuiciones, sino con datos y métricas reales.
+                            </p>
+                            <p class="text-gray-500">
+                                Este simulador es un ejemplo de cómo transformamos conceptos complejos en herramientas
+                                que permiten tomar decisiones informadas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resultados medidos -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 text-center">Resultados medidos en nuestros clientes</h3>
+                    <p class="text-center text-gray-500 text-sm mb-8">
+                        Basado en intervenciones con equipos de 50-500 personas en sectores de banca, retail y tecnología.
+                        Mediciones a 6 meses post-implementación.
+                    </p>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="text-center p-6 bg-green-50 rounded-xl">
+                            <p class="text-5xl font-bold text-green-600 mb-2">~40%</p>
+                            <p class="text-lg font-semibold text-gray-800">Time-to-Value</p>
+                            <p class="text-sm text-gray-600 mt-2">Reducción promedio en tiempo de lanzamiento de iniciativas</p>
+                        </div>
+                        <div class="text-center p-6 bg-blue-50 rounded-xl">
+                            <p class="text-5xl font-bold text-blue-600 mb-2">1.8x</p>
+                            <p class="text-lg font-semibold text-gray-800">Ejecución estratégica</p>
+                            <p class="text-sm text-gray-600 mt-2">Iniciativas completadas por trimestre vs. línea base</p>
+                        </div>
+                        <div class="text-center p-6 bg-purple-50 rounded-xl">
+                            <p class="text-5xl font-bold text-purple-600 mb-2">-30%</p>
+                            <p class="text-lg font-semibold text-gray-800">Costo de coordinación</p>
+                            <p class="text-sm text-gray-600 mt-2">Menos tiempo en reuniones de alineación y aprobación</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ¿Dónde intervenimos? -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">¿Dónde intervenimos?</h3>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="border border-gray-200 rounded-xl p-6 hover:border-red-300 transition">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                                <span class="text-2xl">🎯</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-2">Sistemas de decisión</h4>
+                            <p class="text-sm text-gray-600">Rediseñamos cómo tu organización toma decisiones para acelerar la ejecución.</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-xl p-6 hover:border-red-300 transition">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                                <span class="text-2xl">📊</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-2">Métricas y datos</h4>
+                            <p class="text-sm text-gray-600">Implementamos sistemas de medición que conectan acciones con resultados.</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-xl p-6 hover:border-red-300 transition">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                                <span class="text-2xl">⚡</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-2">Cultura digital</h4>
+                            <p class="text-sm text-gray-600">Aceleramos la evolución cultural y digital de tu empresa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagnóstico -->
+                <div class="bg-gradient-to-r from-red-700 to-red-900 text-white rounded-2xl shadow-lg p-8 mb-8">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-4">Diagnóstico sin compromiso</h3>
+                        <p class="text-red-100 text-lg mb-6">
+                            En 45 minutos mapeamos dónde pierde velocidad tu organización y priorizamos intervenciones por impacto.
+                        </p>
+
+                        <div class="grid md:grid-cols-3 gap-4 mb-8">
+                            <div class="bg-white/10 rounded-lg p-4">
+                                <p class="font-bold mb-1">Tu contexto</p>
+                                <p class="text-sm text-red-200">Entendemos tu estructura, desafíos actuales y objetivos.</p>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-4">
+                                <p class="font-bold mb-1">Restricciones clave</p>
+                                <p class="text-sm text-red-200">Identificamos qué frena la ejecución, decisión o escala.</p>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-4">
+                                <p class="font-bold mb-1">Próximos pasos</p>
+                                <p class="text-sm text-red-200">Priorizamos intervenciones según impacto y factibilidad.</p>
+                            </div>
+                        </div>
+
+                        <a href="https://rizo.ma/agendar" target="_blank" class="inline-flex items-center gap-2 bg-white text-red-700 px-8 py-4 rounded-xl text-lg font-bold hover:bg-red-50 transition">
+                            Agendar conversación →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- BNI Badge -->
+                <div class="text-center">
+                    <div class="bg-white rounded-2xl shadow-lg p-8 inline-block">
+                        <div class="flex items-center justify-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-red-700 rounded-full flex items-center justify-center">
+                                <span class="text-white font-bold text-lg">BNI</span>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-bold text-gray-800">Miembros de BNI</p>
+                                <p class="text-sm text-gray-500">Capítulo Lovebrand - Panamá</p>
+                            </div>
+                        </div>
+                        <a href="https://rizo.ma" target="_blank" class="gradient-bni text-white px-8 py-4 rounded-xl text-lg font-bold hover:opacity-90 transition shadow-lg inline-block">
+                            Visitar Rizo.ma →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400">Desarrollado por <a href="https://www.rizo.ma" target="_blank" class="text-red-400 hover:text-red-300">www.rizo.ma</a> - Miembros de BNI Capítulo Lovebrand</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // CONFIGURACIÓN
+        // ============================================
+        const CONFIG = {
+            membershipOptions: {
+                '1year':  { cost: 1050, months: 12 },
+                '2years': { cost: 1500, months: 24 },
+                '5years': { cost: 3550, months: 60 }
+            },
+            monthlyFee: 30,
+
+            // ===== TASAS DE CONVERSIÓN BASE =====
+            conversionRates: {
+                5: 0.95,  // Nivel 5: "Cita agendada" - casi seguro
+                4: 0.75,  // Nivel 4: "Interesado activo"
+                3: 0.55,  // Nivel 3: "Contacto calificado"
+                2: 0.35,  // Nivel 2: "Contacto inicial"
+                1: 0.15   // Nivel 1: "Solo nombre"
+            },
+
+            // ===== DINÁMICA TEMPORAL =====
+            // Tiempo promedio de cierre por nivel (en meses)
+            timeToClose: {
+                5: 0.25,  // ~1 semana
+                4: 1.0,   // 1 mes
+                3: 2.0,   // 2 meses
+                2: 3.0,   // 3 meses
+                1: 4.0    // 4 meses
+            },
+            // Decay λ - refs que no avanzan pierden probabilidad
+            levelDecayRate: 0.15,
+
+            // ===== VALOR VARIABLE (UPSELLING) =====
+            // Refs más calientes compran más, frías requieren descuento
+            upsellFactors: {
+                5: 1.40,  // Compran 40% más en promedio
+                4: 1.20,  // Compran 20% más
+                3: 1.00,  // Valor base
+                2: 0.90,  // 10% descuento típico
+                1: 0.75   // 25% descuento para cerrar
+            },
+
+            // ===== MONTE CARLO =====
+            // Desviación estándar de probabilidades por nivel
+            probabilityStdDev: {
+                5: 0.05,  // 95% ± 5%
+                4: 0.12,  // 75% ± 12%
+                3: 0.15,  // 55% ± 15%
+                2: 0.12,  // 35% ± 12%
+                1: 0.08   // 15% ± 8%
+            },
+            // Coeficiente de variación del valor de venta
+            valueCoeffVariation: 0.30,  // 30% variación
+            monteCarloIterations: 5000,
+
+            // ===== CAPACIDAD OPERATIVA =====
+            // Porcentaje del tiempo dedicado a cerrar ventas
+            closingTimeRatio: 0.4,
+            // Horas promedio para cerrar una venta
+            hoursPerClose: 3,
+
+            // ===== CONGESTIÓN DE PIPELINE =====
+            // Refs óptimas por mes (más = menor atención)
+            optimalMonthlyRefs: 8,
+            // Factor de penalización por congestión
+            congestionSensitivity: 0.04,
+
+            // ===== ESTACIONALIDAD =====
+            seasonalityFactors: {
+                1: 0.85,   // Enero - inicio lento
+                2: 0.90,   // Febrero
+                3: 0.95,   // Marzo
+                4: 1.00,   // Abril
+                5: 1.05,   // Mayo
+                6: 1.00,   // Junio
+                7: 0.85,   // Julio - vacaciones
+                8: 0.80,   // Agosto - vacaciones
+                9: 1.10,   // Septiembre - reactivación
+                10: 1.15,  // Octubre
+                11: 1.20,  // Noviembre - cierre de año
+                12: 0.70   // Diciembre - fiestas
+            },
+
+            // ===== PIPELINE Y RED =====
+            pipelineDecayRate: 0.20,
+            pipelineAvgAge: 1.5,
+            pipelineConversionRate: 0.40,
+            networkActivationThreshold: 3,
+
+            // ===== MADURACIÓN DEL MIEMBRO BNI =====
+            // Curva de aprendizaje exponencial: Eficiencia(t) = base + (max - base) × (1 - e^{-k×t})
+            memberMaturity: {
+                efficiencyBase: 0.50,      // 50% eficiencia al inicio
+                efficiencyMax: 1.20,       // 120% después de madurar
+                learningRate: 0.15,        // k = tasa de aprendizaje (0.15 = moderada)
+            },
+
+            // Matriz Experiencia × Nivel de Referencia
+            // Novatos pierden cierres "fáciles", expertos mejoran cierres difíciles
+            experienceLevelMatrix: {
+                // [meses_min, meses_max]: { nivel: factor }
+                novice: {      // 0-3 meses
+                    maxMonths: 3,
+                    factors: { 5: 0.50, 4: 0.60, 3: 0.70, 2: 0.80, 1: 0.80 }
+                },
+                developing: {  // 3-12 meses
+                    maxMonths: 12,
+                    factors: { 5: 0.75, 4: 0.80, 3: 0.85, 2: 0.90, 1: 0.90 }
+                },
+                established: { // 12-24 meses
+                    maxMonths: 24,
+                    factors: { 5: 1.00, 4: 1.00, 3: 1.00, 2: 1.00, 1: 1.00 }
+                },
+                expert: {      // 24+ meses
+                    maxMonths: Infinity,
+                    factors: { 5: 1.25, 4: 1.20, 3: 1.15, 2: 1.10, 1: 1.10 }
+                }
+            },
+
+            // Capacidad por experiencia: Capacidad(t) = base × (1 + 0.5 × ln(t+1))
+            capacityGrowthFactor: 0.5,     // Factor de crecimiento logarítmico
+
+            // Valor de venta por experiencia: Valor(t) = base × (1 + β × años)
+            valueExperienceFactor: 0.08,   // 8% más por año de experiencia
+
+            // ===== COSTOS =====
+            timeOpportunityCost: 1.0,
+            additionalMonthlyCosts: 150
+        };
+
+        let currentStep = 1;
+        let charts = {};
+        let calculationResults = {};
+
+        // ============================================
+        // TABS & NAVIGATION
+        // ============================================
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+
+            // Remove active from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('bg-gray-100', 'hover:bg-gray-200');
+            });
+
+            // Show selected tab
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // Activate button
+            const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('bg-gray-100', 'hover:bg-gray-200');
+
+            // Update charts if switching to graficos
+            if (tabName === 'graficos') {
+                updateCharts();
+            }
+        }
+
+        function setStep(step) {
+            currentStep = step;
+
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(s => s.classList.add('hidden'));
+
+            // Show current step
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+
+            // Update indicators
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                indicator.classList.remove('active', 'completed');
+                if (index + 1 < step) {
+                    indicator.classList.add('completed');
+                } else if (index + 1 === step) {
+                    indicator.classList.add('active');
+                }
+            });
+
+            // Update progress bars
+            for (let i = 1; i <= 2; i++) {
+                const progress = document.getElementById(`progress-${i}`);
+                if (progress) {
+                    progress.style.width = i < step ? '100%' : '0%';
+                }
+            }
+
+            // Show/hide results panel (only on step 3)
+            const resultsPanel = document.getElementById('resultsPanel');
+            const stepsColumn = document.getElementById('stepsColumn');
+            if (step === 3) {
+                resultsPanel.classList.remove('hidden');
+                stepsColumn.classList.remove('lg:col-span-3');
+                stepsColumn.classList.add('lg:col-span-2');
+            } else {
+                resultsPanel.classList.add('hidden');
+                stepsColumn.classList.remove('lg:col-span-2');
+                stepsColumn.classList.add('lg:col-span-3');
+            }
+        }
+
+        function nextStep() {
+            if (currentStep < 3) {
+                setStep(currentStep + 1);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                setStep(currentStep - 1);
+            }
+        }
+
+        // ============================================
+        // CALCULATIONS - MODELO MENSUALIZADO
+        // ============================================
+        function calculate() {
+            // Get all inputs
+            const inputs = getInputs();
+
+            // Validate inputs
+            if (!validateInputs(inputs)) return;
+
+            // Update displays
+            updateDisplays(inputs);
+
+            // ========== FACTORES DE MADUREZ/EXPERIENCIA ==========
+            const maturityData = calculateMaturityFactors(inputs.monthsInBNI, inputs.experienceBand);
+            const { vrFactor, vnFactor, maturityStatus, maturityPercent, efficiency, experienceCategory, valueExperienceFactor, effectiveMonths } = maturityData;
+            const timeFactor = calculateTimeFactor(inputs);
+            const attentionFactor = calculateAttentionFactor(inputs.attentionLevel);
+
+            // ========== REFERENCIAS (mensuales) ==========
+            // Las referencias ingresadas son MENSUALES
+            const monthlyOneToOnes = inputs.monthsInBNI > 0 ? inputs.oneToOnes / inputs.monthsInBNI : 0;
+
+            // Ajustar referencias por intensidad de 1-a-1s (mejora temperaturas)
+            const baseRefs = {
+                refs5: inputs.refs5,
+                refs4: inputs.refs4,
+                refs3: inputs.refs3,
+                refs2: inputs.refs2,
+                refs1: inputs.refs1
+            };
+            const adjustedRefs = adjustRefsForOneToOnes(baseRefs, monthlyOneToOnes);
+
+            // Aplicar factor de tiempo y atención a las referencias efectivas
+            const effectiveMultiplier = timeFactor * attentionFactor;
+            const effectiveRefs = {
+                refs5: adjustedRefs.refs5 * effectiveMultiplier,
+                refs4: adjustedRefs.refs4 * effectiveMultiplier,
+                refs3: adjustedRefs.refs3 * effectiveMultiplier,
+                refs2: adjustedRefs.refs2 * effectiveMultiplier,
+                refs1: adjustedRefs.refs1 * effectiveMultiplier
+            };
+
+            const totalMonthlyRefs = effectiveRefs.refs5 + effectiveRefs.refs4 + effectiveRefs.refs3 + effectiveRefs.refs2 + effectiveRefs.refs1;
+
+            // ========== ÍNDICES ==========
+            const networkQualityIndex = calculateNetworkQualityIndex(effectiveRefs);
+            const networkActivationFactor = calculateNetworkActivationFactor(totalMonthlyRefs);
+
+            // ========== CIERRES MEJORADOS (con todos los factores + experiencia) ==========
+            const closingsData = calculateEnhancedClosings(effectiveRefs, inputs.weeklyHours, effectiveMonths, inputs.experienceBand);
+            const monthlyClosings = closingsData.totalClosings;
+            const monthlyOpenRefs = Math.max(0, totalMonthlyRefs - monthlyClosings);
+
+            // ========== VALORES MENSUALES MEJORADOS ==========
+            const Vr = calculateEnhancedVr(effectiveRefs, closingsData, inputs.avgSaleValue, vrFactor, effectiveMonths);
+            const Vp = calculateVp(monthlyOpenRefs, inputs.avgSaleValue);
+            const Vn = calculateVn(inputs, networkQualityIndex, networkActivationFactor, vnFactor);
+
+            // ========== MONTE CARLO - Intervalos de confianza ==========
+            const monteCarlo = runMonteCarloSimulation(
+                effectiveRefs,
+                inputs.avgSaleValue,
+                inputs.weeklyHours,
+                vrFactor,
+                effectiveMonths,
+                inputs.experienceBand
+            );
+
+            // ========== COSTOS MENSUALES ==========
+            const costs = calculateMonthlyCosts(inputs);
+
+            // ========== ROI MENSUAL ==========
+            const totalMonthlyValue = Vr + Vp + Vn;
+            const monthlyNetBenefit = totalMonthlyValue - costs.total;
+            const monthlyROI = costs.total > 0 ? (monthlyNetBenefit / costs.total) * 100 : 0;
+
+            // ROI con intervalos de confianza (solo Vr varía en Monte Carlo)
+            const vrP5 = monteCarlo.p5;
+            const vrP95 = monteCarlo.p95;
+            const totalValueP5 = vrP5 + Vp + Vn;
+            const totalValueP95 = vrP95 + Vp + Vn;
+            const roiP5 = costs.total > 0 ? ((totalValueP5 - costs.total) / costs.total) * 100 : 0;
+            const roiP95 = costs.total > 0 ? ((totalValueP95 - costs.total) / costs.total) * 100 : 0;
+
+            // ========== PROYECCIÓN ANUAL ==========
+            const annualValue = totalMonthlyValue * 12;
+            const annualCost = costs.total * 12;
+            const annualNetBenefit = annualValue - annualCost;
+            const annualROI = annualCost > 0 ? (annualNetBenefit / annualCost) * 100 : 0;
+
+            // Store results
+            calculationResults = {
+                // Valores mensuales
+                Vr, Vp, Vn,
+                totalValue: totalMonthlyValue,
+                totalCost: costs.total,
+                netBenefit: monthlyNetBenefit,
+                roi: monthlyROI,
+                // Intervalos de confianza (Monte Carlo)
+                monteCarlo: {
+                    vrP5, vrP50: monteCarlo.p50, vrP95,
+                    roiP5, roiP50: monthlyROI, roiP95,
+                    iterations: CONFIG.monteCarloIterations
+                },
+                // Factores de experiencia/madurez del miembro
+                experience: {
+                    category: experienceCategory,
+                    efficiency: efficiency,
+                    valueExperienceFactor: valueExperienceFactor,
+                    capacityMultiplier: closingsData.maxCapacity / closingsData.baseCapacity
+                },
+                // Factores mejorados
+                seasonality: closingsData.seasonality,
+                congestion: closingsData.congestion,
+                capacityRatio: closingsData.capacityRatio,
+                wasCapacityCapped: closingsData.wasCapacityCapped,
+                // Factores base
+                timeFactor, attentionFactor, vrFactor, vnFactor,
+                maturityStatus, maturityPercent,
+                networkQualityIndex, networkActivationFactor,
+                // Referencias
+                totalRefs: totalMonthlyRefs,
+                expectedClosings: monthlyClosings,
+                effectiveMultiplier,
+                // Proyección anual
+                annualValue, annualCost, annualNetBenefit, annualROI,
+                // Inputs y costos detallados
+                costs, inputs
+            };
+
+            // Update UI
+            updateResultsPanel(calculationResults);
+            saveToLocalStorage(inputs);
+
+            return calculationResults;
+        }
+
+        function getInputs() {
+            return {
+                membershipType: document.getElementById('membershipType').value,
+                monthsInBNI: parseInt(document.getElementById('monthsInBNI').value) || 1,
+                experienceBand: 'auto', // Siempre automático basado en meses
+                hourlyRate: parseFloat(document.getElementById('hourlyRate').value) || 0,
+                meetingsAttended: parseInt(document.getElementById('meetingsAttended').value) || 0,
+                oneToOnes: parseInt(document.getElementById('oneToOnes').value) || 0,
+                attentionLevel: parseInt(document.getElementById('attentionLevel').value) || 0,
+                weeklyHours: parseFloat(document.getElementById('weeklyHours').value) || 0,
+                refs5: Math.max(0, parseInt(document.getElementById('refs5').value) || 0),
+                refs4: Math.max(0, parseInt(document.getElementById('refs4').value) || 0),
+                refs3: Math.max(0, parseInt(document.getElementById('refs3').value) || 0),
+                refs2: Math.max(0, parseInt(document.getElementById('refs2').value) || 0),
+                refs1: Math.max(0, parseInt(document.getElementById('refs1').value) || 0),
+                avgSaleValue: parseFloat(document.getElementById('avgSaleValue').value) || 0,
+                revenueGoal: parseFloat(document.getElementById('revenueGoal').value) || 0,
+                chapterSize: parseInt(document.getElementById('chapterSize').value) || 10
+            };
+        }
+
+        function validateInputs(inputs) {
+            // Basic validation - ensure positive values
+            const numericFields = ['hourlyRate', 'avgSaleValue', 'revenueGoal'];
+            for (const field of numericFields) {
+                if (inputs[field] < 0) {
+                    inputs[field] = 0;
+                    document.getElementById(field).value = 0;
+                }
+            }
+            return true;
+        }
+
+        function updateDisplays(inputs) {
+            document.getElementById('monthsDisplay').textContent = inputs.monthsInBNI;
+            document.getElementById('hourlyRateDisplay').textContent = formatCurrency(inputs.hourlyRate);
+            document.getElementById('meetingsDisplay').textContent = inputs.meetingsAttended;
+            document.getElementById('oneToOnesDisplay').textContent = inputs.oneToOnes;
+            document.getElementById('attentionDisplay').textContent = inputs.attentionLevel + '%';
+            document.getElementById('hoursDisplay').textContent = inputs.weeklyHours;
+            document.getElementById('avgSaleDisplay').textContent = formatCurrency(inputs.avgSaleValue);
+            document.getElementById('chapterSizeDisplay').textContent = inputs.chapterSize;
+
+            // Attention warning
+            const warning = document.getElementById('attentionWarning');
+            warning.classList.toggle('hidden', inputs.attentionLevel >= 80);
+
+            // Total refs (mensuales)
+            const totalRefs = inputs.refs5 + inputs.refs4 + inputs.refs3 + inputs.refs2 + inputs.refs1;
+            document.getElementById('totalRefs').textContent = totalRefs;
+
+            // Expected closings (base, sin factores)
+            const baseRefs = {
+                refs5: inputs.refs5,
+                refs4: inputs.refs4,
+                refs3: inputs.refs3,
+                refs2: inputs.refs2,
+                refs1: inputs.refs1
+            };
+            const expectedClosings = calculateExpectedClosings(baseRefs);
+            document.getElementById('expectedClosings').textContent = expectedClosings.toFixed(1);
+        }
+
+        // ============================================
+        // MODELO DE MADURACIÓN DEL MIEMBRO BNI
+        // ============================================
+
+        // 1. CURVA DE APRENDIZAJE EXPONENCIAL
+        // Eficiencia(t) = base + (max - base) × (1 - e^{-k×t})
+        function calculateMemberEfficiency(monthsInBNI) {
+            const { efficiencyBase, efficiencyMax, learningRate } = CONFIG.memberMaturity;
+            const t = Math.max(0, monthsInBNI);
+
+            // Curva exponencial de aprendizaje
+            const efficiency = efficiencyBase + (efficiencyMax - efficiencyBase) * (1 - Math.exp(-learningRate * t));
+
+            // Porcentaje de madurez (0-100%, donde 100% = efficiencyMax alcanzado)
+            const maturityPercent = ((efficiency - efficiencyBase) / (efficiencyMax - efficiencyBase)) * 100;
+
+            return { efficiency, maturityPercent };
+        }
+
+        // 2. CATEGORÍA DE EXPERIENCIA
+        // Puede ser automática (basada en meses) o manual (override del usuario)
+        function getExperienceCategory(monthsInBNI, manualOverride = 'auto') {
+            const categoryData = {
+                'novice': { category: 'novice', status: 'Novato', statusEs: 'novato' },
+                'developing': { category: 'developing', status: 'En desarrollo', statusEs: 'en desarrollo' },
+                'established': { category: 'established', status: 'Establecido', statusEs: 'establecido' },
+                'expert': { category: 'expert', status: 'Experto', statusEs: 'experto' }
+            };
+
+            // Si hay override manual, usarlo
+            if (manualOverride && manualOverride !== 'auto') {
+                return categoryData[manualOverride] || categoryData.novice;
+            }
+
+            // Automático basado en meses
+            const matrix = CONFIG.experienceLevelMatrix;
+
+            if (monthsInBNI <= matrix.novice.maxMonths) {
+                return categoryData.novice;
+            } else if (monthsInBNI <= matrix.developing.maxMonths) {
+                return categoryData.developing;
+            } else if (monthsInBNI <= matrix.established.maxMonths) {
+                return categoryData.established;
+            } else {
+                return categoryData.expert;
+            }
+        }
+
+        // 3. FACTOR EXPERIENCIA × NIVEL DE REFERENCIA
+        // Novatos pierden cierres "fáciles", expertos mejoran cierres difíciles
+        function getExperienceLevelFactor(monthsInBNI, refLevel, experienceBand = 'auto') {
+            const { category } = getExperienceCategory(monthsInBNI, experienceBand);
+            const factors = CONFIG.experienceLevelMatrix[category].factors;
+            return factors[refLevel] || 1.0;
+        }
+
+        // 4. CAPACIDAD POR EXPERIENCIA
+        // Capacidad(t) = base × (1 + factor × ln(t+1))
+        function calculateExperienceCapacity(monthsInBNI, baseCapacity) {
+            const t = Math.max(0, monthsInBNI);
+            const growthMultiplier = 1 + CONFIG.capacityGrowthFactor * Math.log(t + 1);
+            return baseCapacity * growthMultiplier;
+        }
+
+        // 5. VALOR DE VENTA POR EXPERIENCIA
+        // Valor(t) = base × (1 + β × años)
+        function calculateExperienceValueFactor(monthsInBNI) {
+            const years = monthsInBNI / 12;
+            return 1 + CONFIG.valueExperienceFactor * years;
+        }
+
+        // 6. FACTORES DE MADUREZ COMBINADOS (función principal)
+        function calculateMaturityFactors(monthsInBNI, experienceBand = 'auto') {
+            // Categoría de experiencia (puede ser manual o automática)
+            const { category, status, statusEs } = getExperienceCategory(monthsInBNI, experienceBand);
+
+            // Si es manual, usar valores fijos para la categoría
+            const isManual = experienceBand && experienceBand !== 'auto';
+
+            // Valores fijos por categoría (para selección manual)
+            const fixedValues = {
+                'novice':      { efficiency: 0.55, vnFactor: 0.30, maturityPercent: 15, months: 2 },
+                'developing':  { efficiency: 0.80, vnFactor: 0.55, maturityPercent: 45, months: 8 },
+                'established': { efficiency: 1.00, vnFactor: 0.85, maturityPercent: 75, months: 18 },
+                'expert':      { efficiency: 1.15, vnFactor: 1.10, maturityPercent: 95, months: 36 }
+            };
+
+            let efficiency, maturityPercent, vnFactor, effectiveMonths;
+
+            if (isManual) {
+                // Usar valores fijos de la categoría seleccionada
+                const fixed = fixedValues[category];
+                efficiency = fixed.efficiency;
+                vnFactor = fixed.vnFactor;
+                maturityPercent = fixed.maturityPercent;
+                effectiveMonths = fixed.months;
+            } else {
+                // Calcular basado en meses reales
+                const effData = calculateMemberEfficiency(monthsInBNI);
+                efficiency = effData.efficiency;
+                maturityPercent = effData.maturityPercent;
+                effectiveMonths = monthsInBNI;
+
+                // Factor de valor de red (vnFactor) progresivo
+                if (category === 'novice') {
+                    vnFactor = 0.2 + (monthsInBNI / 3) * 0.2;
+                } else if (category === 'developing') {
+                    const progress = (monthsInBNI - 3) / 9;
+                    vnFactor = 0.4 + progress * 0.35;
+                } else if (category === 'established') {
+                    const progress = (monthsInBNI - 12) / 12;
+                    vnFactor = 0.75 + progress * 0.25;
+                } else {
+                    const progress = Math.min(1, (monthsInBNI - 24) / 24);
+                    vnFactor = 1.0 + progress * 0.2;
+                }
+            }
+
+            // Factor de valor realizado (vrFactor) basado en eficiencia
+            const vrFactor = efficiency;
+
+            // Factor de valor por experiencia (para upselling)
+            const valueExperienceFactor = calculateExperienceValueFactor(effectiveMonths);
+
+            return {
+                vrFactor,
+                vnFactor,
+                maturityStatus: statusEs,
+                maturityPercent,
+                efficiency,
+                experienceCategory: category,
+                valueExperienceFactor,
+                isManualOverride: isManual,
+                effectiveMonths
+            };
+        }
+
+        // ============================================
+        // FACTOR DE TIEMPO (participación en reuniones y 1-a-1s)
+        // ============================================
+        function calculateTimeFactor(inputs) {
+            // Convertir reuniones totales a promedio mensual
+            const monthlyMeetings = inputs.monthsInBNI > 0 ? inputs.meetingsAttended / inputs.monthsInBNI : 0;
+            const monthlyOneToOnes = inputs.monthsInBNI > 0 ? inputs.oneToOnes / inputs.monthsInBNI : 0;
+
+            // Factor de reuniones: óptimo = 4 reuniones/mes (1/semana)
+            const meetingsFactor = Math.min(monthlyMeetings / 4, 1);
+            // Factor de 1-a-1: óptimo = 4 por mes
+            const oneToOnesFactor = Math.min(monthlyOneToOnes / 4, 1);
+
+            // Base 50% + hasta 30% por reuniones + hasta 20% por 1-a-1s
+            return 0.5 + (0.3 * meetingsFactor) + (0.2 * oneToOnesFactor);
+        }
+
+        // ============================================
+        // FACTOR DE ATENCIÓN (penaliza distracción en reuniones)
+        // ============================================
+        function calculateAttentionFactor(attentionLevel) {
+            if (attentionLevel >= 80) return 1.0;
+            // Penalización cuadrática para baja atención
+            return Math.pow(attentionLevel / 100, 2);
+        }
+
+        // ============================================
+        // AJUSTE DE REFERENCIAS POR INTENSIDAD DE 1-a-1s
+        // Más 1-a-1s mejora la "temperatura" de las referencias
+        // ============================================
+        function adjustRefsForOneToOnes(refs, monthlyOneToOnes) {
+            const adjusted = { ...refs };
+            // Intensidad: óptimo = 6 horas/mes de 1-a-1s
+            const intensity = Math.min(1, monthlyOneToOnes / 6);
+            // Factor de mejora: hasta 15% de refs frías se vuelven calientes
+            const shiftFactor = intensity * 0.15;
+
+            const fromLow = (adjusted.refs1 + adjusted.refs2) * shiftFactor;
+            adjusted.refs1 *= (1 - shiftFactor);
+            adjusted.refs2 *= (1 - shiftFactor);
+            adjusted.refs4 += fromLow * 0.6;
+            adjusted.refs5 += fromLow * 0.4;
+
+            return adjusted;
+        }
+
+        // ============================================
+        // ÍNDICE DE CALIDAD DE RED (basado en distribución de temperaturas)
+        // ============================================
+        function calculateNetworkQualityIndex(refs) {
+            const total = refs.refs5 + refs.refs4 + refs.refs3 + refs.refs2 + refs.refs1;
+            if (total === 0) return 0;
+            // Promedio ponderado de niveles (0-1)
+            return (
+                refs.refs5 * (5/5) +
+                refs.refs4 * (4/5) +
+                refs.refs3 * (3/5) +
+                refs.refs2 * (2/5) +
+                refs.refs1 * (1/5)
+            ) / total;
+        }
+
+        // ============================================
+        // FACTOR DE ACTIVACIÓN DE RED
+        // Sin referencias = red no está activa = no hay valor de red
+        // ============================================
+        function calculateNetworkActivationFactor(totalRefs) {
+            if (totalRefs <= 0) return 0;
+            return Math.min(1, totalRefs / CONFIG.networkActivationThreshold);
+        }
+
+        // ============================================
+        // ESTACIONALIDAD - Factor según mes actual
+        // ============================================
+        function getSeasonalityFactor() {
+            const currentMonth = new Date().getMonth() + 1; // 1-12
+            return CONFIG.seasonalityFactors[currentMonth] || 1.0;
+        }
+
+        // ============================================
+        // CONGESTIÓN DE PIPELINE
+        // Demasiadas refs = menor atención por ref
+        // ============================================
+        function calculateCongestionFactor(totalRefs) {
+            if (totalRefs <= CONFIG.optimalMonthlyRefs) return 1.0;
+            const excess = totalRefs - CONFIG.optimalMonthlyRefs;
+            return 1 / (1 + CONFIG.congestionSensitivity * excess);
+        }
+
+        // ============================================
+        // CAPACIDAD OPERATIVA
+        // Máximo de cierres posibles según tiempo disponible
+        // ============================================
+        function calculateMaxCapacity(weeklyHours) {
+            const monthlyClosingHours = weeklyHours * 4 * CONFIG.closingTimeRatio;
+            return monthlyClosingHours / CONFIG.hoursPerClose;
+        }
+
+        // ============================================
+        // CIERRES ESPERADOS MEJORADO
+        // Incluye: decay temporal, estacionalidad, congestión, capacidad
+        // ============================================
+        function calculateExpectedClosings(refs) {
+            // Cálculo base simple (para compatibilidad)
+            return (
+                refs.refs5 * CONFIG.conversionRates[5] +
+                refs.refs4 * CONFIG.conversionRates[4] +
+                refs.refs3 * CONFIG.conversionRates[3] +
+                refs.refs2 * CONFIG.conversionRates[2] +
+                refs.refs1 * CONFIG.conversionRates[1]
+            );
+        }
+
+        function calculateEnhancedClosings(refs, weeklyHours, monthsInBNI, experienceBand = 'auto') {
+            const seasonality = getSeasonalityFactor();
+            const totalRefs = refs.refs5 + refs.refs4 + refs.refs3 + refs.refs2 + refs.refs1;
+            const congestion = calculateCongestionFactor(totalRefs);
+
+            // Capacidad base ajustada por experiencia
+            const baseCapacity = calculateMaxCapacity(weeklyHours);
+            const maxCapacity = calculateExperienceCapacity(monthsInBNI, baseCapacity);
+
+            // Cierres por nivel con todos los factores
+            let closingsByLevel = {};
+            let totalClosings = 0;
+
+            for (let level = 5; level >= 1; level--) {
+                const refCount = refs[`refs${level}`];
+                const baseProb = CONFIG.conversionRates[level];
+                const timeDecay = Math.exp(-CONFIG.levelDecayRate * CONFIG.timeToClose[level]);
+
+                // Factor experiencia × nivel (novatos pierden cierres fáciles)
+                const experienceFactor = getExperienceLevelFactor(monthsInBNI, level, experienceBand);
+
+                // Probabilidad ajustada = base × decay × estacionalidad × congestión × experiencia
+                const adjustedProb = baseProb * timeDecay * seasonality * congestion * experienceFactor;
+                const levelClosings = refCount * Math.min(adjustedProb, 0.99);
+
+                closingsByLevel[level] = levelClosings;
+                totalClosings += levelClosings;
+            }
+
+            // Aplicar cap de capacidad operativa (ajustada por experiencia)
+            const cappedClosings = Math.min(totalClosings, maxCapacity);
+            const capacityRatio = totalClosings > 0 ? cappedClosings / totalClosings : 1;
+
+            return {
+                totalClosings: cappedClosings,
+                closingsByLevel,
+                capacityRatio,
+                seasonality,
+                congestion,
+                maxCapacity,
+                baseCapacity,
+                wasCapacityCapped: totalClosings > maxCapacity
+            };
+        }
+
+        // ============================================
+        // VALOR VARIABLE POR NIVEL (UPSELLING) + EXPERIENCIA
+        // Refs calientes compran más, frías con descuento
+        // Miembros experimentados venden más (mejor pitch, testimoniales, etc.)
+        // ============================================
+        function calculateWeightedSaleValue(refs, closingsByLevel, baseValue, monthsInBNI) {
+            let totalValue = 0;
+            let totalClosings = 0;
+
+            // Factor de valor por experiencia del miembro
+            const experienceValueFactor = calculateExperienceValueFactor(monthsInBNI);
+
+            for (let level = 5; level >= 1; level--) {
+                const closings = closingsByLevel[level] || 0;
+                const upsellFactor = CONFIG.upsellFactors[level];
+                // Valor = base × upsell por nivel × experiencia del miembro
+                totalValue += closings * baseValue * upsellFactor * experienceValueFactor;
+                totalClosings += closings;
+            }
+
+            return totalClosings > 0 ? totalValue / totalClosings : baseValue * experienceValueFactor;
+        }
+
+        // ============================================
+        // SIMULACIÓN MONTE CARLO
+        // Genera distribución de resultados posibles
+        // ============================================
+        function boxMullerRandom() {
+            // Genera número aleatorio con distribución normal
+            let u = 0, v = 0;
+            while (u === 0) u = Math.random();
+            while (v === 0) v = Math.random();
+            return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+        }
+
+        function runMonteCarloSimulation(refs, avgValue, weeklyHours, vrFactor, monthsInBNI, experienceBand = 'auto') {
+            const iterations = CONFIG.monteCarloIterations;
+            const results = [];
+            const seasonality = getSeasonalityFactor();
+            const totalRefs = refs.refs5 + refs.refs4 + refs.refs3 + refs.refs2 + refs.refs1;
+            const congestion = calculateCongestionFactor(totalRefs);
+
+            // Capacidad ajustada por experiencia
+            const baseCapacity = calculateMaxCapacity(weeklyHours);
+            const maxCapacity = calculateExperienceCapacity(monthsInBNI, baseCapacity);
+
+            // Factor de valor por experiencia
+            const experienceValueFactor = calculateExperienceValueFactor(monthsInBNI);
+
+            for (let i = 0; i < iterations; i++) {
+                let iterClosings = 0;
+                let iterValue = 0;
+
+                for (let level = 5; level >= 1; level--) {
+                    const refCount = refs[`refs${level}`];
+                    if (refCount === 0) continue;
+
+                    // Probabilidad con variación normal
+                    const baseProb = CONFIG.conversionRates[level];
+                    const stdDev = CONFIG.probabilityStdDev[level];
+                    const randomProb = Math.max(0.01, Math.min(0.99,
+                        baseProb + boxMullerRandom() * stdDev
+                    ));
+
+                    // Factor experiencia × nivel
+                    const experienceFactor = getExperienceLevelFactor(monthsInBNI, level, experienceBand);
+
+                    // Aplicar todos los factores incluyendo experiencia
+                    const timeDecay = Math.exp(-CONFIG.levelDecayRate * CONFIG.timeToClose[level]);
+                    const adjustedProb = randomProb * timeDecay * seasonality * congestion * experienceFactor;
+
+                    // Simular cierres (cada ref tiene probabilidad independiente)
+                    let levelClosings = 0;
+                    for (let r = 0; r < refCount; r++) {
+                        if (Math.random() < adjustedProb) levelClosings++;
+                    }
+
+                    // Valor con variación log-normal + factor experiencia
+                    const upsellFactor = CONFIG.upsellFactors[level];
+                    const valueVariation = Math.exp(boxMullerRandom() * CONFIG.valueCoeffVariation);
+                    const saleValue = avgValue * upsellFactor * valueVariation * experienceValueFactor;
+
+                    iterClosings += levelClosings;
+                    iterValue += levelClosings * saleValue;
+                }
+
+                // Aplicar cap de capacidad (ajustada por experiencia)
+                if (iterClosings > maxCapacity) {
+                    const ratio = maxCapacity / iterClosings;
+                    iterClosings = maxCapacity;
+                    iterValue *= ratio;
+                }
+
+                results.push(iterValue * vrFactor);
+            }
+
+            // Ordenar y calcular percentiles
+            results.sort((a, b) => a - b);
+            const p5Index = Math.floor(iterations * 0.05);
+            const p50Index = Math.floor(iterations * 0.50);
+            const p95Index = Math.floor(iterations * 0.95);
+
+            return {
+                p5: results[p5Index],
+                p50: results[p50Index],
+                p95: results[p95Index],
+                mean: results.reduce((a, b) => a + b, 0) / iterations,
+                min: results[0],
+                max: results[iterations - 1]
+            };
+        }
+
+        // ============================================
+        // VALOR REALIZADO MEJORADO (Vr) - MENSUAL
+        // Incluye valor variable y factores
+        // ============================================
+        function calculateVr(monthlyClosings, avgValue, vrFactor) {
+            // Versión simple para compatibilidad
+            return monthlyClosings * avgValue * vrFactor;
+        }
+
+        function calculateEnhancedVr(refs, closingsData, avgValue, vrFactor, monthsInBNI) {
+            // Valor ponderado por nivel (upselling) + experiencia del miembro
+            const weightedValue = calculateWeightedSaleValue(
+                refs,
+                closingsData.closingsByLevel,
+                avgValue,
+                monthsInBNI
+            );
+
+            return closingsData.totalClosings * weightedValue * vrFactor;
+        }
+
+        // ============================================
+        // VALOR PIPELINE (Vp) - MENSUAL
+        // Potencial de referencias abiertas con decay temporal
+        // ============================================
+        function calculateVp(monthlyOpenRefs, avgValue) {
+            if (monthlyOpenRefs <= 0) return 0;
+            // Decay exponencial: valor decrece con el tiempo
+            const decayFactor = Math.exp(-CONFIG.pipelineDecayRate * CONFIG.pipelineAvgAge);
+            return monthlyOpenRefs * avgValue * CONFIG.pipelineConversionRate * decayFactor;
+        }
+
+        // ============================================
+        // VALOR DE RED (Vn) - MENSUAL
+        // Valor intangible de pertenecer a la red
+        // Incluye: Metcalfe, valor de opción, conexiones de 2do grado
+        // ============================================
+        function calculateVn(inputs, qualityIndex, activationFactor, vnFactor) {
+            const n = inputs.chapterSize;
+            const avgValue = inputs.avgSaleValue;
+            const monthlyOneToOnes = inputs.monthsInBNI > 0 ? inputs.oneToOnes / inputs.monthsInBNI : 0;
+
+            // 1. Valor de red (Metcalfe): n * log(n) ajustado por calidad e intensidad
+            const relationalIntensity = Math.min(1, monthlyOneToOnes / n * 10);
+            const metcalfeAdj = 0.5 + 0.25 * qualityIndex + 0.25 * relationalIntensity;
+            const networkValue = n * Math.log(Math.max(n, 2)) * avgValue * 0.015 * metcalfeAdj;
+
+            // 2. Valor de opción: conexiones "dormidas" que podrían activarse
+            // Conexiones que no han dado referencias pero podrían
+            const monthlyRefs = inputs.refs5 + inputs.refs4 + inputs.refs3 + inputs.refs2 + inputs.refs1;
+            const dormantConnections = Math.max(0, n - monthlyRefs);
+            const optionProb = 0.1 + (0.15 * qualityIndex);  // 10-25% probabilidad
+            const optionValue = dormantConnections * optionProb * avgValue * 0.35;
+
+            // 3. Valor de segundo grado: referencias de referencias (Reed's Law)
+            // Cada miembro conecta en promedio a 2.5 personas de segundo grado
+            const secondDegreeValue = n * 2.5 * avgValue * 0.008 * qualityIndex;
+
+            // Total mensualizado con factores de activación y madurez
+            const totalVn = (networkValue + optionValue + secondDegreeValue) / 12;
+            return totalVn * activationFactor * vnFactor;
+        }
+
+        // ============================================
+        // COSTOS MENSUALES
+        // ============================================
+        function calculateMonthlyCosts(inputs) {
+            const membership = CONFIG.membershipOptions[inputs.membershipType];
+
+            // Costo de membresía prorrateado mensualmente
+            const monthlyMembership = membership.cost / membership.months;
+
+            // Cuota mensual fija
+            const monthlyFee = CONFIG.monthlyFee;
+
+            // Costo directo (membresía + cuota)
+            const directCost = monthlyMembership + monthlyFee;
+
+            // Costo de oportunidad del tiempo (100% - tiempo no facturable)
+            const monthlyHours = inputs.weeklyHours * 4;
+            const opportunityCost = monthlyHours * inputs.hourlyRate * CONFIG.timeOpportunityCost;
+
+            // Gastos adicionales (transporte, comidas, materiales)
+            const additionalCosts = CONFIG.additionalMonthlyCosts;
+
+            // Total mensual
+            const totalMonthlyCost = directCost + opportunityCost + additionalCosts;
+
+            return {
+                membership: monthlyMembership,
+                fee: monthlyFee,
+                directCost,
+                opportunityCost,
+                additionalCosts,
+                total: totalMonthlyCost
+            };
+        }
+
+        function updateResultsPanel(results) {
+            // Update values (MENSUALES)
+            document.getElementById('vrValue').textContent = formatCurrency(results.Vr);
+            document.getElementById('vpValue').textContent = formatCurrency(results.Vp);
+            document.getElementById('vnValue').textContent = formatCurrency(results.Vn);
+            document.getElementById('totalCost').textContent = formatCurrency(results.totalCost);
+            document.getElementById('netBenefit').textContent = formatCurrency(results.netBenefit);
+
+            // Update ROI circle (usando ROI mensual)
+            const roiPercent = Math.min(Math.max(results.roi, 0), 1000);
+            const circumference = 439.8;
+            const offset = circumference - (roiPercent / 1000) * circumference;
+            document.getElementById('roiCircle').style.strokeDashoffset = offset;
+            document.getElementById('roiPercent').textContent = Math.round(results.roi) + '%';
+
+            // Color based on ROI
+            const roiCircle = document.getElementById('roiCircle');
+            if (results.roi < 0) {
+                roiCircle.style.stroke = '#ef4444';
+            } else if (results.roi < 100) {
+                roiCircle.style.stroke = '#f59e0b';
+            } else {
+                roiCircle.style.stroke = '#10b981';
+            }
+
+            // Goal progress (Vr mensual vs meta mensual)
+            const goalProgress = Math.min((results.Vr / results.inputs.revenueGoal) * 100, 100);
+            document.getElementById('goalProgress').style.width = goalProgress + '%';
+
+            const gap = results.inputs.revenueGoal - results.Vr;
+            const gapMessage = document.getElementById('gapMessage');
+            if (gap <= 0) {
+                gapMessage.innerHTML = `<span class="text-green-600 font-medium">¡Meta mensual superada por ${formatCurrency(Math.abs(gap))}!</span>`;
+            } else {
+                gapMessage.innerHTML = `Faltan <span class="font-medium text-red-600">${formatCurrency(gap)}</span>/mes para tu meta`;
+            }
+
+            // Mostrar información de madurez si existe el elemento
+            const maturityEl = document.getElementById('maturityStatus');
+            if (maturityEl) {
+                maturityEl.textContent = results.maturityStatus + ' (' + Math.round(results.maturityPercent) + '%)';
+            }
+
+            // ===== MONTE CARLO RESULTS =====
+            if (results.monteCarlo) {
+                document.getElementById('roiP5').textContent = Math.round(results.monteCarlo.roiP5) + '%';
+                document.getElementById('roiP50').textContent = Math.round(results.monteCarlo.roiP50) + '%';
+                document.getElementById('roiP95').textContent = Math.round(results.monteCarlo.roiP95) + '%';
+            }
+
+            // ===== EXPERIENCE FACTORS =====
+            if (results.experience) {
+                // Category badge
+                const categoryNames = {
+                    'novice': 'Novato',
+                    'developing': 'En desarrollo',
+                    'established': 'Establecido',
+                    'expert': 'Experto'
+                };
+                const categoryColors = {
+                    'novice': 'bg-orange-200 text-orange-800',
+                    'developing': 'bg-yellow-200 text-yellow-800',
+                    'established': 'bg-blue-200 text-blue-800',
+                    'expert': 'bg-green-200 text-green-800'
+                };
+                const categoryEl = document.getElementById('experienceCategory');
+                categoryEl.textContent = categoryNames[results.experience.category] || 'Novato';
+                categoryEl.className = `px-2 py-1 rounded text-xs font-medium ${categoryColors[results.experience.category] || categoryColors.novice}`;
+
+                document.getElementById('experienceEfficiency').textContent = Math.round(results.experience.efficiency * 100) + '%';
+                document.getElementById('experienceValueFactor').textContent = '×' + results.experience.valueExperienceFactor.toFixed(2);
+                document.getElementById('experienceCapacity').textContent = '×' + (results.experience.capacityMultiplier || 1).toFixed(2);
+            }
+
+            // ===== OTHER FACTORS =====
+            document.getElementById('seasonalityFactor').textContent = '×' + (results.seasonality || 1).toFixed(2);
+            document.getElementById('congestionFactor').textContent = '×' + (results.congestion || 1).toFixed(2);
+            document.getElementById('capacityFactor').textContent = Math.round((results.capacityRatio || 1) * 100) + '%';
+            document.getElementById('maturityFactor').textContent = Math.round(results.maturityPercent || 0) + '%';
+
+            // Mostrar advertencia si capacidad limitada
+            const capacityWarning = document.getElementById('capacityWarning');
+            if (results.wasCapacityCapped) {
+                capacityWarning.classList.remove('hidden');
+            } else {
+                capacityWarning.classList.add('hidden');
+            }
+        }
+
+        // ============================================
+        // CHARTS
+        // ============================================
+        function initCharts() {
+            // Value Composition Chart (Doughnut)
+            charts.valueComposition = new Chart(document.getElementById('valueCompositionChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Valor Realizado', 'Valor Pipeline', 'Valor de Red'],
+                    datasets: [{
+                        data: [0, 0, 0],
+                        backgroundColor: ['#10b981', '#3b82f6', '#8b5cf6'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // Cost Benefit Chart (Bar)
+            charts.costBenefit = new Chart(document.getElementById('costBenefitChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Membresía', 'Cuota', 'Tiempo', 'Otros', 'Beneficio'],
+                    datasets: [{
+                        label: 'USD',
+                        data: [0, 0, 0, 0, 0],
+                        backgroundColor: ['#ef4444', '#f97316', '#eab308', '#8b5cf6', '#10b981']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function updateCharts() {
+            if (!calculationResults.Vr) {
+                calculate();
+            }
+
+            const r = calculationResults;
+
+            // Value Composition
+            charts.valueComposition.data.datasets[0].data = [r.Vr, r.Vp, r.Vn];
+            charts.valueComposition.update();
+
+            // Cost Benefit
+            charts.costBenefit.data.datasets[0].data = [
+                -r.costs.membership, -r.costs.fee, -r.costs.opportunityCost, -r.costs.additionalCosts, r.netBenefit
+            ];
+            charts.costBenefit.update();
+
+            // Summary cards
+            document.getElementById('summaryRoi').textContent = Math.round(r.roi) + '%';
+            document.getElementById('summaryTotal').textContent = formatCurrency(r.totalValue);
+            document.getElementById('summaryCostPerRef').textContent = r.totalRefs > 0 ? formatCurrency(r.totalCost / r.totalRefs) : '$0';
+        }
+
+        // ============================================
+        // UTILITIES
+        // ============================================
+        function formatCurrency(value) {
+            return '$' + Math.round(value).toLocaleString('en-US');
+        }
+
+        function saveToLocalStorage(inputs) {
+            localStorage.setItem('bniSimulator', JSON.stringify(inputs));
+            document.getElementById('lastSaved').textContent = new Date().toLocaleTimeString();
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('bniSimulator');
+            if (saved) {
+                const inputs = JSON.parse(saved);
+                Object.keys(inputs).forEach(key => {
+                    const el = document.getElementById(key);
+                    if (el) el.value = inputs[key];
+                });
+                return true;
+            }
+            return false;
+        }
+
+        // ============================================
+        // FLIP CARDS
+        // ============================================
+        function toggleFlip(cardId) {
+            const card = document.getElementById(cardId);
+            card.classList.toggle('flipped');
+        }
+
+        // ============================================
+        // EJEMPLO CALCULATOR
+        // ============================================
+        function calcularEjemplo() {
+            const objetivo = parseFloat(document.getElementById('exObjetivo').value) || 30000;
+            const promedio = parseFloat(document.getElementById('exPromedio').value) || 8000;
+            const cierre = parseFloat(document.getElementById('exCierre').value) || 80;
+
+            // Update display
+            document.getElementById('exCierreDisplay').textContent = cierre + '%';
+
+            // Calculate
+            const refsSinCierre = objetivo / promedio;
+            const refsConCierre = refsSinCierre / (cierre / 100);
+            const refsRedondeadas = Math.ceil(refsConCierre);
+
+            // Update formula display
+            document.getElementById('exFormulaObjetivo').textContent = objetivo.toLocaleString('en-US');
+            document.getElementById('exFormulaPromedio').textContent = promedio.toLocaleString('en-US');
+            document.getElementById('exResultado1').textContent = refsSinCierre.toFixed(2);
+            document.getElementById('exFormulaRefs').textContent = refsSinCierre.toFixed(2);
+            document.getElementById('exFormulaCierre').textContent = '.' + cierre.toString().padStart(2, '0');
+            document.getElementById('exResultado2').textContent = refsConCierre.toFixed(2);
+            document.getElementById('exRefExactas').textContent = refsConCierre.toFixed(2);
+            document.getElementById('exRefRedondeadas').textContent = refsRedondeadas;
+        }
+
+        // ============================================
+        // RIZOMA SYSTEM ANIMATION
+        // ============================================
+        function initSystemAnimation() {
+            const svg = document.getElementById('systemAnimationSvg');
+            if (!svg) return;
+
+            const container = document.getElementById('particlesContainer');
+            const slider = document.getElementById('permeabilitySlider');
+            const permeabilityBar = document.getElementById('permeabilityBar');
+            const permeabilityText = document.getElementById('permeabilityText');
+            const conversionText = document.getElementById('conversionText');
+
+            let systemHealth = 0.65;
+            let particles = [];
+            let particleId = 0;
+            let nodeActivity = {};
+            let passedCount = 0;
+            let totalCount = 0;
+
+            const orgNodes = {
+                ceo: { x: 250, y: 71, el: document.getElementById('node-ceo') },
+                vp1: { x: 208, y: 129, el: document.getElementById('node-vp1') },
+                vp2: { x: 288, y: 129, el: document.getElementById('node-vp2') },
+                mgr1: { x: 184, y: 183, el: document.getElementById('node-mgr1') },
+                mgr2: { x: 234, y: 183, el: document.getElementById('node-mgr2') },
+                mgr3: { x: 264, y: 183, el: document.getElementById('node-mgr3') },
+                mgr4: { x: 314, y: 183, el: document.getElementById('node-mgr4') }
+            };
+
+            // Update slider
+            slider.addEventListener('input', (e) => {
+                systemHealth = e.target.value / 100;
+                permeabilityBar.setAttribute('width', 120 * systemHealth);
+                permeabilityText.textContent = Math.round(systemHealth * 100) + '%';
+            });
+
+            // Create particle
+            function createParticle() {
+                const entryPoints = [100, 130, 160, 190];
+                const entryY = entryPoints[Math.floor(Math.random() * entryPoints.length)];
+
+                const particle = {
+                    id: particleId++,
+                    x: -10,
+                    y: entryY,
+                    targetY: 130 + (Math.random() - 0.5) * 80,
+                    speed: 0.8 + Math.random() * 0.4,
+                    size: 5 + Math.random() * 3,
+                    opacity: 0.8,
+                    willPass: Math.random() < systemHealth,
+                    phase: 'entering',
+                    touchedNodes: []
+                };
+
+                const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                group.id = 'particle-' + particle.id;
+
+                // Trail
+                const trail = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+                trail.setAttribute('rx', '10');
+                trail.setAttribute('ry', '2');
+                trail.setAttribute('fill', '#22c55e');
+                trail.setAttribute('opacity', '0.2');
+                group.appendChild(trail);
+
+                // Main circle
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('r', particle.size);
+                circle.setAttribute('fill', 'url(#learningGlow)');
+                group.appendChild(circle);
+
+                // Core
+                const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                core.setAttribute('r', particle.size * 0.35);
+                core.setAttribute('fill', '#fff');
+                core.setAttribute('opacity', '0.9');
+                group.appendChild(core);
+
+                container.appendChild(group);
+                particle.el = group;
+                particles.push(particle);
+                totalCount++;
+            }
+
+            // Activate node
+            function activateNode(key) {
+                const node = orgNodes[key];
+                if (!node || !node.el) return;
+                nodeActivity[key] = Date.now();
+                node.el.setAttribute('fill', 'url(#activeNodeGrad)');
+                node.el.setAttribute('stroke', '#16a34a');
+                node.el.setAttribute('stroke-width', '2');
+            }
+
+            // Deactivate nodes
+            function updateNodes() {
+                const now = Date.now();
+                Object.keys(orgNodes).forEach(key => {
+                    const node = orgNodes[key];
+                    if (nodeActivity[key] && now - nodeActivity[key] > 800) {
+                        node.el.setAttribute('fill', '#fff');
+                        node.el.setAttribute('stroke', '#e5e7eb');
+                        node.el.setAttribute('stroke-width', key === 'ceo' ? '1.5' : '1');
+                        delete nodeActivity[key];
+                    }
+                });
+            }
+
+            // Animate
+            function animate() {
+                particles = particles.filter(p => {
+                    let { x, y, targetY, speed, phase, willPass, opacity, size, touchedNodes, el } = p;
+
+                    // Move
+                    if (phase === 'entering') {
+                        x += speed * 1.5;
+                        y += (targetY - y) * 0.02;
+                    } else if (phase === 'filtering') {
+                        x += speed * 0.5;
+                        // Check node proximity
+                        Object.entries(orgNodes).forEach(([key, node]) => {
+                            const dist = Math.sqrt(Math.pow(x - node.x, 2) + Math.pow(y - node.y, 2));
+                            if (dist < 30 && !touchedNodes.includes(key)) {
+                                touchedNodes.push(key);
+                                activateNode(key);
+                            }
+                        });
+                        if (!willPass && x > 250) {
+                            phase = 'blocked';
+                        }
+                    } else if (phase === 'blocked') {
+                        x += (Math.random() - 0.5) * 2;
+                        y += (Math.random() - 0.5) * 4;
+                        opacity -= 0.03;
+                        size *= 0.97;
+                    } else if (phase === 'passed') {
+                        x += speed * 2.5;
+                        size *= 1.01;
+                    }
+
+                    // Phase transitions
+                    if (x > 170 && x < 330 && phase === 'entering') {
+                        phase = 'filtering';
+                    }
+                    if (x > 330 && willPass && phase === 'filtering') {
+                        phase = 'passed';
+                        passedCount++;
+                    }
+
+                    // Remove if out of bounds or faded
+                    if (x > 520 || opacity < 0.1) {
+                        el.remove();
+                        return false;
+                    }
+
+                    // Update element
+                    const trail = el.children[0];
+                    const circle = el.children[1];
+                    const core = el.children[2];
+
+                    trail.setAttribute('cx', x - 12);
+                    trail.setAttribute('cy', y);
+                    circle.setAttribute('cx', x);
+                    circle.setAttribute('cy', y);
+                    circle.setAttribute('r', size);
+                    core.setAttribute('cx', x);
+                    core.setAttribute('cy', y);
+                    core.setAttribute('r', size * 0.35);
+
+                    if (phase === 'blocked') {
+                        circle.setAttribute('fill', 'url(#blockedGlow)');
+                        circle.setAttribute('filter', 'url(#blurFilter)');
+                        trail.setAttribute('opacity', '0');
+                        core.setAttribute('opacity', '0');
+                    } else if (phase === 'passed') {
+                        circle.setAttribute('fill', 'url(#resultGlow)');
+                        trail.setAttribute('fill', '#166534');
+                    }
+
+                    el.setAttribute('opacity', opacity);
+
+                    p.x = x;
+                    p.y = y;
+                    p.phase = phase;
+                    p.opacity = opacity;
+                    p.size = size;
+                    p.touchedNodes = touchedNodes;
+
+                    return true;
+                });
+
+                updateNodes();
+
+                // Update conversion rate
+                if (totalCount > 0) {
+                    const rate = Math.round((passedCount / totalCount) * 100);
+                    conversionText.textContent = rate + '% efectiva';
+                }
+            }
+
+            // Start intervals
+            setInterval(createParticle, 700);
+            setInterval(animate, 16);
+        }
+
+        // ============================================
+        // RIZOMA ROTATING WORD
+        // ============================================
+        function initRizomaRotatingWord() {
+            const words = ['evolucionan.', 'aprenden.', 'crecen.', 'brillan.', 'se equivocan.'];
+            const element = document.getElementById('rizoma-rotating-word');
+            if (!element) return;
+
+            let currentIndex = 0;
+
+            function typeWriter(text, onComplete) {
+                let i = 0;
+                element.textContent = '';
+                function type() {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(type, 80);
+                    } else {
+                        onComplete();
+                    }
+                }
+                type();
+            }
+
+            function eraseText(onComplete) {
+                function erase() {
+                    const currentText = element.textContent || '';
+                    if (currentText.length > 0) {
+                        element.textContent = currentText.slice(0, -1);
+                        setTimeout(erase, 50);
+                    } else {
+                        onComplete();
+                    }
+                }
+                erase();
+            }
+
+            function cycleWord() {
+                setTimeout(() => {
+                    eraseText(() => {
+                        currentIndex = (currentIndex + 1) % words.length;
+                        typeWriter(words[currentIndex], cycleWord);
+                    });
+                }, 2500);
+            }
+
+            typeWriter(words[0], cycleWord);
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFromLocalStorage();
+            initCharts();
+            calculate();
+            calcularEjemplo();
+            setStep(1);
+            initRizomaRotatingWord();
+            initSystemAnimation();
+        });
+    </script>
+</body>
+</html>
