@@ -1,8 +1,10 @@
 # Presentacion Semanal BNI - Simulador ROI
 
-Herramienta interactiva de presentacion para miembros de BNI (Business Network International) que calcula y visualiza el Retorno de Inversion usando el **Modelo ROI Relacional Compuesto**.
+## BNI ROI Simulator
 
-[**Ver Demo en Vivo**]([https://bni-roi-simulator.vercel.app/])
+Simulador interactivo para estimar el ROI del networking BNI.
+
+[Abrir el simulador](https://bni-roi-simulator.vercel.app/)
 
 ---
 
